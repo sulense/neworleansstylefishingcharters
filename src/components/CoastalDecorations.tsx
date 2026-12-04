@@ -479,3 +479,11 @@ export function YelpHeroBadge(_props: HeroBadgeProps) {
     </span>
   );
 }
+
+export function FacebookHeroBadge() {
+  return (
+    <span className={`${badgeShell} bg-[#1877F2] border border-white/25`}>
+      <img src="/images/logos/facebook-wordmark.svg" alt="Facebook" className="h-[16px] sm:h-[20px] w-auto" />
+    </span>
+  );
+}

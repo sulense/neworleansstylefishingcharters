@@ -131,6 +131,7 @@ export const SITE_INFO = {
   yelpReviewCount: 15,
   instagramUrl: "https://www.instagram.com/neworleansstylefishingcharters",
   facebookUrl: "https://www.facebook.com/neworleansstylefishingcharters",
+  facebookReviewsUrl: "https://www.facebook.com/neworleansstylefishingcharters/reviews",
   twitterUrl: "https://twitter.com/Nawlins_style",
   youtubeUrl: "https://www.youtube.com/watch?v=BnAS8CpVEO4",
   fishingBookerUrl: "https://fishingbooker.com/profile/view/439",
@@ -526,7 +527,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "When people ask me when my favorite time of year to fish South Louisiana is, fall fishing is always high on my list as a guide in the Lafitte marshes.",
     image: "/images/real/charter-boat.webp",
     imageAlt: "Two anglers holding redfish aboard a Lafitte fishing charter boat in South Louisiana",
-    href: "/blog",
+    href: "/blog/fall-fishing-in-south-louisiana-redfish-speckled-trout",
     objectPosition: "object-[center_16%]",
   },
   {
@@ -538,7 +539,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Southern Louisiana is famous for its incredible fishing, drawing anglers from all around—discover why Lafitte's calm inshore marshes are a must-do just south of New Orleans.",
     image: "/images/real/hero-screenshot.webp",
     imageAlt: "Aerial view of the Lafitte and Barataria shallow marsh waters south of New Orleans",
-    href: "/blog",
+    href: "/blog/why-fish-in-lafitte-when-visiting-new-orleans",
   },
   {
     id: "blog-first-time-tips",
@@ -549,7 +550,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Are you gearing up for your first New Orleans fishing charter adventure? Excitement levels are high, and a little preparation goes a long way for a great day on the water.",
     image: "/images/real/catch-5.webp",
     imageAlt: "Smiling young first-time angler with fresh speckled trout at Joe's Landing fillet table",
-    href: "/blog",
+    href: "/blog/10-tips-for-first-time-anglers-on-a-fishing-charter",
     objectPosition: "object-[center_28%]",
   },
 ];

@@ -13,7 +13,7 @@ import {
 } from "@/components/CoastalDecorations";
 
 interface BookingAndFooterProps {
-  selectedTier: string;
+  selectedTier?: string;
 }
 
 const ANGLER_TIERS = [
@@ -42,8 +42,8 @@ const MONTH_NAMES = [
 function tierToAnglerCount(tier: string): number {
   if (!tier) return 3;
   if (tier.includes("1–2") || tier.includes("1-2") || tier.includes("550")) return 2;
-  if (tier.includes("4") || tier.includes("650")) return 4;
   if (tier.includes("5+")) return 5;
+  if (tier.includes("4") || tier.includes("650")) return 4;
   return 3;
 }
 

@@ -106,11 +106,11 @@ export function CaptainSection() {
                 hard-fighting redfish, speckled trout, black drum, sheepshead, and flounder year-round.
               </p>
               <p>
-                Every trip is a <strong>private 5-hour charter</strong>{" "}
-                out of Joe&apos;s Landing aboard a 22 ft custom bay boat (225hp Mercury Pro XS, up
-                to 4 anglers—with multi-boat trips available for larger groups). Whether you&apos;ve
-                fished your whole life or it&apos;s your family&apos;s very first cast, we tailor
-                the day to you.
+                <strong>Captain Jason and his team of licensed captains</strong> will take you on a
+                private five-hour charter out of Joe&apos;s Landing aboard 22 to 25 ft custom bay
+                boats that can accommodate up to four anglers per boat—with multi-boat trips
+                available for larger groups. Whether you&apos;ve fished your whole life or it&apos;s
+                your family&apos;s very first cast, we tailor the day to you.
               </p>
               <p className="font-serif italic text-[#203F39] text-base sm:text-lg pt-1">
                 &ldquo;We don&apos;t just go fishing, we make memories.&rdquo;

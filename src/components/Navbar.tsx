@@ -23,7 +23,7 @@ export default function Navbar() {
       {/* Deep Bayou Green Utility Bar */}
       <div
         className={`bg-[#152B27] text-[#F6F1E7] border-b border-[#849481]/25 transition-all duration-300 ${
-          scrolled ? "h-0 opacity-0 overflow-hidden border-b-0" : "h-10 opacity-100"
+          scrolled ? "h-0 opacity-0 overflow-hidden border-b-0" : "h-12 opacity-100"
         }`}
       >
         <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between text-[11px] sm:text-xs tracking-[0.01em]">
@@ -92,8 +92,8 @@ export default function Navbar() {
       <div
         className={`transition-all duration-300 border-b ${
           scrolled
-            ? "bg-[#F6F1E7]/96 backdrop-blur-md shadow-[0_10px_28px_-10px_rgba(21,43,39,0.2)] border-[#849481]/35 py-2"
-            : "bg-[#F6F1E7]/98 border-[#849481]/25 py-2.5"
+            ? "bg-[#F6F1E7]/96 backdrop-blur-md shadow-[0_10px_28px_-10px_rgba(21,43,39,0.2)] border-[#849481]/35 py-3"
+            : "bg-[#F6F1E7]/98 border-[#849481]/25 py-3.5"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
@@ -107,13 +107,13 @@ export default function Navbar() {
               src="/images/real/logo-header.png"
               alt="New Orleans Style Fishing Charters — Come Fish A Nawlins Good Time!"
               className={`w-auto object-contain transition-all duration-300 group-hover:scale-[1.02] ${
-                scrolled ? "h-11 sm:h-12" : "h-12 sm:h-14"
+                scrolled ? "h-14 sm:h-16" : "h-16 sm:h-[4.5rem]"
               }`}
             />
           </Link>
 
           {/* Desktop Navigation Links — Exact 8 Items */}
-          <nav className="hidden xl:flex items-center gap-5 2xl:gap-7" aria-label="Primary Navigation">
+          <nav className="hidden xl:flex items-center flex-nowrap gap-3.5 2xl:gap-6" aria-label="Primary Navigation">
             {NAV_ITEMS.map((item) => {
               const isActive = pathname === item.href;
               return item.external ? (
@@ -122,7 +122,7 @@ export default function Navbar() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="relative py-1.5 text-[14px] 2xl:text-[15px] font-bold uppercase tracking-wider text-[#26302E] hover:text-[#BF754C] transition-colors group"
+                  className="relative py-1.5 whitespace-nowrap text-[13px] 2xl:text-[15px] font-bold uppercase tracking-wide text-[#26302E] hover:text-[#BF754C] transition-colors group"
                 >
                   {item.label}
                   <span className="absolute bottom-0 left-0 w-0 h-[3px] rounded-full bg-[#BF754C] transition-all duration-300 group-hover:w-full" />
@@ -132,7 +132,7 @@ export default function Navbar() {
                   key={item.label}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`relative py-1.5 text-[14px] 2xl:text-[15px] font-bold uppercase tracking-wider transition-colors group ${
+                  className={`relative py-1.5 whitespace-nowrap text-[13px] 2xl:text-[15px] font-bold uppercase tracking-wide transition-colors group ${
                     isActive ? "text-[#BF754C]" : "text-[#26302E] hover:text-[#BF754C]"
                   }`}
                 >
@@ -151,7 +151,7 @@ export default function Navbar() {
           <div className="flex items-center gap-2.5">
             <Link
               href="/contact"
-              className="btn-copper hidden sm:inline-flex items-center gap-2 px-5 py-3.5 rounded-lg text-white text-[13px] font-extrabold uppercase tracking-wider shrink-0"
+              className="btn-copper hidden sm:inline-flex items-center gap-2 px-4 xl:px-5 py-3.5 rounded-lg text-white text-[12px] xl:text-[13px] font-extrabold uppercase tracking-wide whitespace-nowrap shrink-0"
             >
               Book Your Charter
             </Link>

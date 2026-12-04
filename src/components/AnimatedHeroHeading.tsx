@@ -116,7 +116,7 @@ export default function AnimatedHeroHeading() {
       return;
     }
 
-    // Desktop: Fisherman appears far left, casts braided line & reels H1 flush-left in 2 crisp tugs, then fades out
+    // Desktop: Fisherman appears far left, casts braided line & reels H1 flush-left in 2 crisp tugs, then stays
     pullX.set(125);
     h1Opacity.set(0);
     fishermanOpacity.set(0);
@@ -141,10 +141,6 @@ export default function AnimatedHeroHeading() {
     });
 
     await Promise.all([pullAnim, rodAnim]);
-
-    await animate(ropeOpacity, 0, { duration: 0.35, delay: 0.1, ease: "easeOut" });
-    animate(fishermanX, -10, { duration: 0.7, ease: "easeOut" });
-    await animate(fishermanOpacity, 0, { duration: 0.7, ease: "easeOut" });
   }, [prefersReduced, pullX, h1Opacity, fishermanOpacity, fishermanX, ropeOpacity, rodRotate]);
 
   useEffect(() => {
@@ -154,7 +150,7 @@ export default function AnimatedHeroHeading() {
 
   return (
     <div className="relative w-full select-none">
-      {/* OFFICIAL BOURBON ST. LAMP-POST FISHERMAN (Appears far left to pull the H1 in, then smoothly fades away) */}
+      {/* OFFICIAL BOURBON ST. LAMP-POST FISHERMAN (Reels the heading in, then stays in place) */}
       {hasMounted && !prefersReduced && (
         <motion.div
           style={{

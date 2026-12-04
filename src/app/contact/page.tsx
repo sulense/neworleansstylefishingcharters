@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
-import PlaceholderPage from "@/components/PlaceholderPage";
+import Navbar from "@/components/Navbar";
+import BookingAndFooter from "@/components/BookingAndFooter";
 
 export const metadata: Metadata = {
   title: "Contact Us | New Orleans Style Fishing Charters",
   description:
-    "Contact Captain Jason Shilling to book or ask about a private New Orleans inshore fishing charter.",
+    "Call Captain Jason or send a charter request. New Orleans Style Fishing Charters, Joe's Landing, Lafitte.",
 };
 
 export default function ContactPage() {
   return (
-    <PlaceholderPage
-      title="Contact Us"
-      description="Charter booking and contact page coming soon."
-    />
+    <div className="min-h-screen flex flex-col bg-[#F6F1E7]">
+      <Navbar />
+      <div className="pt-44">
+        <BookingAndFooter />
+      </div>
+    </div>
   );
 }

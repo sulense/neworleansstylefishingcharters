@@ -29,12 +29,19 @@ const INCLUDED_PILLARS = [
   {
     icon: "/images/art/included/fish-cleaning.png",
     title: "Fish Cleaning & Packing",
-    detail: "We'll clean and pack your eligible keepers so they're ready to bring home.",
+    detail: "We'll clean and pack your catch so it's ready to bring home.",
   },
 ];
 
 // Section 5: Charter Pricing cards strictly aligned to NOSFC - Brief
-const CHARTER_PRICING_CARDS = [
+const CHARTER_PRICING_CARDS: {
+  id: string;
+  title: string;
+  description: string;
+  bookingTierValue: string;
+  price?: number;
+  statement?: string;
+}[] = [
   {
     id: "1-2-anglers",
     title: "1–2 Anglers",
@@ -55,6 +62,13 @@ const CHARTER_PRICING_CARDS = [
     price: 650,
     description: "Private 5-hour fishing charter.",
     bookingTierValue: "4 Anglers ($650)",
+  },
+  {
+    id: "5-plus-anglers",
+    title: "",
+    statement: "More than 4 anglers will call for multi-boat prices.",
+    description: "",
+    bookingTierValue: "5+ Anglers (Multi-Boat)",
   },
 ];
 
@@ -98,8 +112,7 @@ export default function PricingSection({ onSelectTier }: PricingSectionProps) {
           </h2>
         </motion.div>
 
-        {/* 3 Sculpted Two-Tone Coastal Rate Plaques */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7 max-w-4xl mx-auto items-stretch">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-6 max-w-6xl mx-auto items-stretch">
           {CHARTER_PRICING_CARDS.map((card, idx) => (
             <motion.div
               key={card.id}
@@ -114,17 +127,18 @@ export default function PricingSection({ onSelectTier }: PricingSectionProps) {
                 onClick={() => onSelectTier(card.bookingTierValue)}
                 className="group relative w-full rounded-2xl overflow-hidden bg-[#FAF6EE] text-[#26302E] border border-[#E5D7C3]/75 hover:border-[#BF754C] shadow-[0_26px_54px_-18px_rgba(4,14,12,0.68),0_4px_14px_-4px_rgba(4,14,12,0.28)] hover:shadow-[0_34px_64px_-16px_rgba(4,14,12,0.78),0_0_28px_-6px_rgba(191,117,76,0.28)] transition-all duration-300 ease-out hover:-translate-y-2 flex flex-col text-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#E5A780]"
               >
-                {/* Deep Bayou Green Header Band */}
-                <div className="relative w-full bg-gradient-to-b from-[#1A3832] to-[#132924] px-6 py-5 border-b-2 border-[#BF754C]/65 group-hover:border-[#BF754C] transition-colors">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E5A780]/50 to-transparent"
-                  />
+                {!card.statement && (
+                  <div className="relative w-full bg-gradient-to-b from-[#1A3832] to-[#132924] px-6 py-5 border-b-2 border-[#BF754C]/65 group-hover:border-[#BF754C] transition-colors">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E5A780]/50 to-transparent"
+                    />
 
-                  <h3 className="font-display text-xl sm:text-[22px] font-bold text-[#F6F1E7] group-hover:text-[#F4D5B8] transition-colors tracking-tight leading-tight">
-                    {card.title}
-                  </h3>
-                </div>
+                    <h3 className="font-display text-xl sm:text-[22px] font-bold text-[#F6F1E7] group-hover:text-[#F4D5B8] transition-colors tracking-tight leading-none whitespace-nowrap">
+                      {card.title}
+                    </h3>
+                  </div>
+                )}
 
                 {/* Warm Oyster Cream Editorial Price Stage */}
                 <div className="relative flex-1 w-full px-7 pt-8 pb-8 flex flex-col items-center justify-center">
@@ -139,29 +153,36 @@ export default function PricingSection({ onSelectTier }: PricingSectionProps) {
                     className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(191,117,76,0.085),transparent_68%)] opacity-70 group-hover:opacity-100 transition-opacity"
                   />
 
-                  {/* Monumental Serif Price with Refined Copper Superscript $ */}
-                  <div className="relative inline-flex items-start justify-center leading-none">
-                    <span className="font-display text-2xl sm:text-[27px] font-bold text-[#BF754C] mt-1.5 mr-1">
-                      $
-                    </span>
-                    <span className="font-display text-[54px] sm:text-[62px] font-bold text-[#203F39] tracking-[-0.03em]">
-                      {card.price}
-                    </span>
-                  </div>
+                  {card.statement ? (
+                    <p className="relative max-w-[15rem] font-display text-lg sm:text-xl font-bold text-[#203F39] tracking-tight leading-snug hyphens-none">
+                      More than 4 anglers will call for{" "}
+                      <span className="block mt-1">multi-boat prices.</span>
+                    </p>
+                  ) : (
+                    <>
+                      <div className="relative inline-flex items-start justify-center leading-none whitespace-nowrap">
+                        <span className="font-display text-2xl sm:text-[27px] font-bold text-[#BF754C] mt-1.5 mr-1">
+                          $
+                        </span>
+                        <span className="font-display text-[48px] xl:text-[58px] font-bold text-[#203F39] tracking-[-0.03em]">
+                          {card.price}
+                        </span>
+                      </div>
 
-                  {/* Coastal Diamond Hairline Divider */}
-                  <div
-                    aria-hidden="true"
-                    className="relative mt-5 flex items-center justify-center gap-2.5 w-full"
-                  >
-                    <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#849481]/50 group-hover:to-[#BF754C]/60 transition-colors" />
-                    <span className="w-1.5 h-1.5 rotate-45 bg-[#BF754C] transition-transform duration-300 group-hover:scale-125" />
-                    <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#849481]/50 group-hover:to-[#BF754C]/60 transition-colors" />
-                  </div>
+                      <div
+                        aria-hidden="true"
+                        className="relative mt-5 flex items-center justify-center gap-2.5 w-full"
+                      >
+                        <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#849481]/50 group-hover:to-[#BF754C]/60 transition-colors" />
+                        <span className="w-1.5 h-1.5 rotate-45 bg-[#BF754C] transition-transform duration-300 group-hover:scale-125" />
+                        <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#849481]/50 group-hover:to-[#BF754C]/60 transition-colors" />
+                      </div>
 
-                  <p className="relative mt-4 text-sm text-[#43524E] font-medium tracking-[0.01em] leading-relaxed">
-                    {card.description}
-                  </p>
+                      <p className="relative mt-4 text-[13px] sm:text-sm text-[#43524E] font-medium tracking-[0.01em] leading-none whitespace-nowrap">
+                        {card.description}
+                      </p>
+                    </>
+                  )}
                 </div>
 
                 {/* Subtle Bottom Burnished-Copper Glint */}

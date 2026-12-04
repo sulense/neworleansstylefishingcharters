@@ -2,13 +2,12 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Star, ArrowSquareOut as ExternalLink, SealCheck as BadgeCheck, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import { Star, ArrowSquareOut as ExternalLink, SealCheck as BadgeCheck, ArrowUpRight, FacebookLogo as Facebook } from "@phosphor-icons/react/dist/ssr";
 import { SITE_INFO, TESTIMONIALS } from "@/data/charterData";
 import {
   BayouStampWatermark,
   CoastalWaveDivider,
   CompassRoseWatermark,
-  FishingBookerLogo,
   GoogleGLogo,
 } from "@/components/CoastalDecorations";
 
@@ -91,7 +90,7 @@ export default function TestimonialsSection() {
             </div>
           </div>
 
-          {/* Right: Direct Google Write-a-Review CTA + FishingBooker Secondary Link */}
+          {/* Right: Direct Google Write-a-Review CTA + Facebook Reviews */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
             <a
               href={SITE_INFO.googleWriteReviewUrl}
@@ -104,17 +103,14 @@ export default function TestimonialsSection() {
             </a>
 
             <a
-              href={SITE_INFO.fishingBookerUrl}
+              href={SITE_INFO.facebookReviewsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl bg-white hover:bg-[#203F39] border-2 border-[#849481]/50 hover:border-[#203F39] transition-colors"
+              className="group inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl bg-white hover:bg-[#1877F2] border-2 border-[#849481]/50 hover:border-[#1877F2] transition-colors"
             >
-              <FishingBookerLogo
-                className="h-5"
-                wordmarkClassName="text-[#203F39] group-hover:text-[#F6F1E7] transition-colors"
-              />
-              <span className="text-xs font-bold text-[#203F39] group-hover:text-[#E5A780] transition-colors">
-                4.8★ (70+)
+              <Facebook weight="fill" className="w-5 h-5 text-[#1877F2] group-hover:text-white transition-colors" />
+              <span className="text-xs font-bold text-[#203F39] group-hover:text-white transition-colors">
+                Facebook Reviews
               </span>
             </a>
           </div>

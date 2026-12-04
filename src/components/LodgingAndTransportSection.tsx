@@ -15,13 +15,13 @@ const GUEST_HOUSE_PHOTOS = [
     id: "living",
     label: "Living Room",
     src: "/images/real/guest-house-living.jpg",
-    alt: "Living room inside the New Orleans Style Fishing Charters private fishing guest house",
+    alt: "Living room inside the New Orleans Style Fishing Charters waterfront guest house",
   },
   {
     id: "bedroom",
     label: "Bedroom",
     src: "/images/real/guest-house-bedroom.jpg",
-    alt: "Private bedroom inside the two-bedroom fishing guest house accommodating up to eight guests",
+    alt: "Private bedroom inside the two-bedroom waterfront guest house accommodating up to eight guests",
   },
 ];
 
@@ -120,7 +120,7 @@ export default function LodgingAndTransportSection() {
                 </h3>
                 <div className="mt-3 h-[2px] w-10 rounded-full bg-[#BF754C]/65 group-hover:w-16 group-hover:bg-[#BF754C] transition-all duration-300" />
                 <p className="mt-3.5 text-sm sm:text-[15px] text-[#455350] leading-[1.7]">
-                  Make the most of your coastal fishing getaway at our available fishing guest
+                  Make the most of your coastal fishing getaway at our available waterfront guest
                   house, featuring two bedrooms and comfortable accommodations for up to eight
                   guests.
                 </p>
@@ -151,12 +151,12 @@ export default function LodgingAndTransportSection() {
           >
             {/* Matted Marina / Bayou Launch Surroundings Photo */}
             <div className="p-2.5 pb-0">
-              <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-[#152B27] ring-1 ring-inset ring-[#152B27]/12">
+              <div className="relative aspect-[600/311] rounded-xl overflow-hidden bg-[#F4EFE6] ring-1 ring-inset ring-[#152B27]/12">
                 <img
-                  src="/images/art/hero-bay-boat-sunrise.jpg"
-                  alt="Custom bay boat resting on calm Lafitte bayou waters near the departure launch at sunrise"
+                  src="/images/real/transportation-van.jpg"
+                  alt="White Goin Fishin Transportation passenger van used for round-trip rides from New Orleans"
                   loading="lazy"
-                  className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  className="w-full h-full object-contain object-center"
                 />
               </div>
             </div>

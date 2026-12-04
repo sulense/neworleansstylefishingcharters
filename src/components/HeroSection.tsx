@@ -7,7 +7,7 @@ import { ArrowRight, PaperPlaneTilt as Send, CheckCircle as CheckCircle2, Star, 
 import { SITE_INFO } from "@/data/charterData";
 import { formatPhoneInput, PHONE_PATTERN, PHONE_TITLE } from "@/lib/phone";
 import {
-  FishingBookerHeroBadge,
+  FacebookHeroBadge,
   GoogleGLogo,
   TripAdvisorHeroBadge,
   YelpHeroBadge,
@@ -107,7 +107,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative pt-[128px] sm:pt-[148px] lg:pt-[184px] xl:pt-[196px] pb-16 sm:pb-20 lg:pb-28 xl:pb-32 lg:min-h-[880px] xl:min-h-[920px] flex items-center overflow-hidden bg-[#152B27]">
+    <section className="relative pt-[156px] sm:pt-[176px] lg:pt-[216px] xl:pt-[228px] pb-16 sm:pb-20 lg:pb-28 xl:pb-32 lg:min-h-[880px] xl:min-h-[920px] flex items-center overflow-hidden bg-[#152B27]">
       {/* FULL-WIDTH CINEMATIC BAYOU HERO VIDEO (Desktop, Muted) / HIGH-QUALITY STATIC LAFITTE MARSH IMAGE (Mobile, Slow Connections & Reduced Motion) */}
       <div className="absolute inset-0 z-0">
         {/* Mobile (<768px), slow/Data Saver connections & reduced-motion high-quality static open-marsh hero image */}
@@ -282,20 +282,17 @@ export default function HeroSection() {
                   className="hidden sm:block w-px h-11 bg-[#F6F1E7]/28"
                 />
 
-                {/* Right Clickable Official Review Emblems: FishingBooker + TripAdvisor + Yelp */}
+                {/* Right Clickable Official Review Emblems: Facebook + TripAdvisor + Yelp */}
                 <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 lg:flex-nowrap lg:shrink-0">
                   <a
-                    href={SITE_INFO.fishingBookerUrl}
+                    href={SITE_INFO.facebookReviewsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    title={`FishingBooker: ${SITE_INFO.fishingBookerRating} stars (${SITE_INFO.fishingBookerReviewCount}+ reviews)`}
-                    aria-label={`FishingBooker: ${SITE_INFO.fishingBookerRating} stars from ${SITE_INFO.fishingBookerReviewCount}+ reviews`}
+                    title="Facebook reviews"
+                    aria-label="Facebook reviews for New Orleans Style Fishing Charters"
                     className="transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105"
                   >
-                    <FishingBookerHeroBadge
-                      rating={SITE_INFO.fishingBookerRating}
-                      count={`${SITE_INFO.fishingBookerReviewCount}+`}
-                    />
+                    <FacebookHeroBadge />
                   </a>
 
                   <a

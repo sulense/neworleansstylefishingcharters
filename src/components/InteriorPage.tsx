@@ -18,11 +18,12 @@ interface InteriorPageProps {
   title: string;
   lede?: string;
   children?: ReactNode;
+  after?: ReactNode;
   padBottom?: boolean;
   flushTop?: boolean;
 }
 
-export default function InteriorPage({ eyebrow, title, lede, children, padBottom = true, flushTop = false }: InteriorPageProps) {
+export default function InteriorPage({ eyebrow, title, lede, children, after, padBottom = true, flushTop = false }: InteriorPageProps) {
   return (
     <div className="relative min-h-screen flex flex-col bg-oyster-cream text-[#26302E] overflow-x-clip">
       <Navbar />
@@ -68,7 +69,7 @@ export default function InteriorPage({ eyebrow, title, lede, children, padBottom
                 {eyebrow}
               </span>
             ) : null}
-            <h1 className="mt-2.5 font-display text-4xl sm:text-5xl lg:text-[52px] font-bold text-[#203F39] tracking-tight leading-[1.12]">
+            <h1 className="mt-2.5 font-display text-4xl sm:text-5xl lg:text-[52px] font-bold text-[#203F39] tracking-tight leading-[1.12] break-words">
               {title}
             </h1>
             {lede ? (
@@ -82,22 +83,23 @@ export default function InteriorPage({ eyebrow, title, lede, children, padBottom
         ) : (
           <div className="pb-16" />
         )}
+        {after}
       </main>
 
       <AnimatedFishingRopeDivider />
       <SiteFooter />
 
-      <div className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-[#F6F1E7]/95 backdrop-blur-md border-t border-[#849481]/35 px-3 py-2.5 flex items-center gap-2.5 shadow-[0_-8px_24px_rgba(21,43,39,0.16)]">
+      <div className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-[#F6F1E7]/95 backdrop-blur-md border-t border-[#849481]/35 px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] flex items-center gap-2.5 shadow-[0_-8px_24px_rgba(21,43,39,0.16)]">
         <a
           href={SITE_INFO.phoneHref}
-          className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-lg bg-[#203F39] text-[#F6F1E7] text-xs font-bold uppercase tracking-wider"
+          className="flex-1 inline-flex items-center justify-center gap-2 min-h-11 rounded-lg bg-[#203F39] text-[#F6F1E7] text-xs font-bold uppercase tracking-wider"
         >
           <Phone className="w-4 h-4 text-[#E5A780]" />
           Call Now
         </a>
         <Link
           href="/contact"
-          className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-lg bg-[#BF754C] text-white text-xs font-bold uppercase tracking-wider"
+          className="flex-1 inline-flex items-center justify-center gap-2 min-h-11 rounded-lg bg-[#BF754C] text-white text-xs font-bold uppercase tracking-wider"
         >
           <CalendarCheck className="w-4 h-4" />
           Book Charter

@@ -142,6 +142,7 @@ export const SITE_INFO = {
   lodgingUrl: "https://www.neworleansstylefishingcharters.com/lodging/",
   amenitiesUrl: "https://www.neworleansstylefishingcharters.com/amenities/",
   privacyUrl: "/privacy-policy",
+  termsUrl: "/terms-and-conditions",
   licenseUrl: "https://www.wlf.louisiana.gov/page/recreational-fishing-licenses-and-permits",
   ldwfRegsUrl: "https://www.eregulations.com/louisiana/fishing",
   transportPartner: {

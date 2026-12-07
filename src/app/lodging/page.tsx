@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import InteriorPage from "@/components/InteriorPage";
+import TestimonialsSection from "@/components/TestimonialsSection";
 import { ChipRow, GuestHousePanel, LODGING_ICONS, PhotoGrid, SectionHeading } from "@/components/interior/Frames";
 import record from "../../../scraped/legacy/pages/lodging.json";
 
@@ -15,7 +16,7 @@ export default function LodgingPage() {
   const gallery = record.images.filter((image) => image.file);
 
   return (
-    <InteriorPage title={copy[0]} lede={copy[1]}>
+    <InteriorPage title={copy[0]} lede={copy[1]} after={<TestimonialsSection />}>
       <GuestHousePanel
         houseLine={copy[8]}
         masterTitle={copy[9]}

@@ -42,17 +42,17 @@ export default function HomePage() {
       </main>
 
       {/* Mobile Sticky Bottom Conversion Bar */}
-      <div className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-[#F6F1E7]/95 backdrop-blur-md border-t border-[#849481]/35 px-3 py-2.5 flex items-center gap-2.5 shadow-[0_-8px_24px_rgba(21,43,39,0.16)]">
+      <div className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-[#F6F1E7]/95 backdrop-blur-md border-t border-[#849481]/35 px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] flex items-center gap-2.5 shadow-[0_-8px_24px_rgba(21,43,39,0.16)]">
         <a
           href={SITE_INFO.phoneHref}
-          className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-lg bg-[#203F39] text-[#F6F1E7] text-xs font-bold uppercase tracking-wider"
+          className="flex-1 inline-flex items-center justify-center gap-2 min-h-11 rounded-lg bg-[#203F39] text-[#F6F1E7] text-xs font-bold uppercase tracking-wider"
         >
           <Phone className="w-4 h-4 text-[#E5A780]" />
           Call Now
         </a>
         <Link
           href="/contact"
-          className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-lg bg-[#BF754C] text-white text-xs font-bold uppercase tracking-wider"
+          className="flex-1 inline-flex items-center justify-center gap-2 min-h-11 rounded-lg bg-[#BF754C] text-white text-xs font-bold uppercase tracking-wider"
         >
           <CalendarCheck className="w-4 h-4" />
           Book Charter

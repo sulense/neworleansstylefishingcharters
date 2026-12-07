@@ -21,9 +21,23 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (max-width: 639px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
 @layer base {
   body {
     font-weight: 500;
+  }
+
+  @media (max-width: 639px) {
+    body {
+      padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+    }
   }
 
   p,
@@ -37,6 +51,12 @@ html {
   strong,
   b {
     font-weight: 700;
+  }
+
+  img,
+  video,
+  iframe {
+    max-width: 100%;
   }
 }
 

@@ -178,7 +178,7 @@ export default function PricingSection({ onSelectTier }: PricingSectionProps) {
                         <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#849481]/50 group-hover:to-[#BF754C]/60 transition-colors" />
                       </div>
 
-                      <p className="relative mt-4 text-[13px] sm:text-sm text-[#43524E] font-medium tracking-[0.01em] leading-none whitespace-nowrap">
+                      <p className="relative mt-4 text-[13px] sm:text-sm text-[#43524E] font-medium tracking-[0.01em] leading-snug">
                         {card.description}
                       </p>
                     </>

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import InteriorPage from "@/components/InteriorPage";
+import TestimonialsSection from "@/components/TestimonialsSection";
 import FaqAccordion, { type FaqPair } from "@/components/interior/FaqAccordion";
-import { Band, FramedPhoto, SectionHeading } from "@/components/interior/Frames";
+import { Band, SectionHeading } from "@/components/interior/Frames";
 import record from "../../../scraped/legacy/pages/fishing-charter-faqs.json";
 
 export const metadata: Metadata = {
@@ -55,33 +56,15 @@ function parseFaqs(blocks: Block[]) {
 }
 
 const { sections, rates } = parseFaqs(record.blocks);
-const photo = record.images.find((image) => image.file);
 
 export default function FaqsPage() {
-  const [logistics, ...rest] = sections;
-
   return (
-    <InteriorPage title={record.blocks[0].text} padBottom={false}>
-      {logistics ? (
-        <section>
-          <SectionHeading title={logistics.title} />
-          <div className="mt-8 lg:mt-10">
-            <FaqAccordion items={logistics.items} startOpen />
-          </div>
-        </section>
-      ) : null}
-
-      {photo?.file ? (
-        <div className="max-w-md mx-auto pt-16 lg:pt-20">
-          <FramedPhoto file={photo.file} alt={photo.alt || ""} aspect="aspect-[3/4]" />
-        </div>
-      ) : null}
-
-      {rest.map((section) => (
-        <section key={section.title} className="pt-16 lg:pt-20">
+    <InteriorPage title={record.blocks[0].text} padBottom={false} after={<TestimonialsSection />}>
+      {sections.map((section, index) => (
+        <section key={section.title} className={index === 0 ? "" : "pt-16 lg:pt-20"}>
           <SectionHeading title={section.title} />
           <div className="mt-8 lg:mt-10">
-            <FaqAccordion items={section.items} />
+            <FaqAccordion items={section.items} startOpen={index === 0} />
           </div>
         </section>
       ))}
@@ -126,7 +109,7 @@ export default function FaqsPage() {
                       <span className="w-1.5 h-1.5 rotate-45 bg-[#BF754C] transition-transform duration-300 group-hover:scale-125" />
                       <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#849481]/50 group-hover:to-[#BF754C]/60 transition-colors" />
                     </div>
-                    <p className="relative mt-4 text-[13px] sm:text-sm text-[#43524E] font-medium tracking-[0.01em] leading-none whitespace-nowrap">
+                    <p className="relative mt-4 text-[13px] sm:text-sm text-[#43524E] font-medium tracking-[0.01em] leading-snug">
                       Private 5-hour fishing charter.
                     </p>
                   </div>

@@ -9,6 +9,7 @@ import {
   MarshHorizonSilhouette,
   NauticalChartOverlay,
 } from "@/components/CoastalDecorations";
+import PhotoView from "@/components/interior/PhotoView";
 
 const GUEST_HOUSE_PHOTOS = [
   {
@@ -83,10 +84,9 @@ export default function LodgingAndTransportSection() {
             {/* Matted Guest House Interior Photo + Clean Room Toggle */}
             <div className="p-2.5 pb-0">
               <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-[#152B27] ring-1 ring-inset ring-[#152B27]/12">
-                <img
+                <PhotoView
                   src={currentRoomPhoto.src}
                   alt={currentRoomPhoto.alt}
-                  loading="lazy"
                   className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#152B27]/55 to-transparent" />

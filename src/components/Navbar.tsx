@@ -41,7 +41,7 @@ export default function Navbar() {
           <div className="flex items-center gap-4">
             <a
               href={SITE_INFO.phoneHref}
-              className="inline-flex items-center gap-2 font-extrabold text-[#E6B18E] hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 min-h-11 font-extrabold text-[#E6B18E] hover:text-white transition-colors"
             >
               <Phone weight="fill" className="w-[18px] h-[18px] shrink-0 text-[#D8946D]" />
               {SITE_INFO.phone}

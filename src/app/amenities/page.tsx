@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import InteriorPage from "@/components/InteriorPage";
+import TestimonialsSection from "@/components/TestimonialsSection";
+import PhotoView from "@/components/interior/PhotoView";
 import { Band, ChipRow, FramedPhoto, GuestHousePanel, LODGING_ICONS, LinkedCopy, SectionHeading } from "@/components/interior/Frames";
 import { legacyImageSrc } from "@/lib/legacyImage";
 import record from "../../../scraped/legacy/pages/amenities.json";
@@ -32,9 +34,9 @@ function AmenityCard({
     <article className="group h-full rounded-2xl overflow-hidden bg-[#FDFBF7] border border-[#849481]/50 hover:border-[#BF754C]/85 shadow-[0_22px_46px_-22px_rgba(21,43,39,0.28),0_4px_12px_-4px_rgba(21,43,39,0.08)] hover:shadow-[0_30px_58px_-18px_rgba(21,43,39,0.36)] transition-all duration-300 hover:-translate-y-1 flex flex-col">
       <div className="p-2.5 pb-0">
         <div className={`aspect-[16/10] rounded-xl overflow-hidden ${contain ? "bg-[#F4EFE6]" : "bg-[#152B27]"}`}>
-          <img
+          <PhotoView
             src={legacyImageSrc(file)}
-            alt=""
+            alt={title}
             className={`w-full h-full ${contain ? "object-contain" : "object-cover"} object-center transition-transform duration-700 group-hover:scale-[1.03]`}
           />
         </div>
@@ -63,7 +65,7 @@ export default function AmenitiesPage() {
   const housePhotos = [living, bedroom].filter((image) => image?.file);
 
   return (
-    <InteriorPage title={copy[0]}>
+    <InteriorPage title={copy[0]} after={<TestimonialsSection />}>
       <section>
         <SectionHeading title={copy[1]} />
         <p className="mt-6 max-w-3xl mx-auto text-center text-base sm:text-lg text-[#455350] leading-[1.75]">{copy[2]}</p>

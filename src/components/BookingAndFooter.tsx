@@ -448,7 +448,7 @@ export default function BookingAndFooter({ selectedTier }: BookingAndFooterProps
                             disabled={cell.isPast}
                             onClick={() => setPreferredDate(cell.iso)}
                             aria-pressed={isSelected}
-                            className={`h-9 sm:h-10 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center ${
+                            className={`h-11 sm:h-10 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center ${
                               cell.isPast
                                 ? "text-[#849481]/40 cursor-not-allowed"
                                 : isSelected
@@ -470,7 +470,7 @@ export default function BookingAndFooter({ selectedTier }: BookingAndFooterProps
                         <p className="text-[10px] font-bold uppercase tracking-wider text-[#6B7A74]">
                           Selected Date
                         </p>
-                        <p className="text-xs sm:text-sm font-bold text-[#203F39] truncate">
+                        <p className="text-xs sm:text-sm font-bold text-[#203F39] leading-snug">
                           {preferredDate
                             ? formatDateReadable(preferredDate)
                             : "Flexible — Tap a date or leave open"}

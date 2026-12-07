@@ -274,7 +274,7 @@ export default function CharterDateField({ id, value, onChange }: CharterDateFie
             <div className="mt-1 grid grid-cols-7 gap-1">
               {calendarCells.map((cell, idx) => {
                 if (cell.day === null) {
-                  return <span key={`empty-${idx}`} className="h-8" />;
+                  return <span key={`empty-${idx}`} className="h-11" />;
                 }
                 const isSelected = value === cell.iso;
                 return (
@@ -284,7 +284,7 @@ export default function CharterDateField({ id, value, onChange }: CharterDateFie
                     disabled={cell.isPast}
                     onClick={() => selectDate(cell.iso)}
                     aria-pressed={isSelected}
-                    className={`h-8 rounded-lg text-xs font-semibold transition-all ${
+                    className={`h-11 rounded-lg text-xs font-semibold transition-all ${
                       cell.isPast
                         ? "text-[#849481]/40 cursor-not-allowed"
                         : isSelected

@@ -175,10 +175,17 @@ export default function SiteFooter() {
             <p>© 2026 {SITE_INFO.name}. All rights reserved.</p>
             <span className="text-[#F6F1E7]/25">|</span>
             <a
-              href="/privacy-policy"
+              href={SITE_INFO.privacyUrl}
               className="hover:text-[#F6F1E7] underline underline-offset-2 transition-colors"
             >
               Privacy Policy
+            </a>
+            <span className="text-[#F6F1E7]/25">|</span>
+            <a
+              href={SITE_INFO.termsUrl}
+              className="hover:text-[#F6F1E7] underline underline-offset-2 transition-colors"
+            >
+              Terms and Conditions
             </a>
           </div>
           <p className="italic font-display text-[#E5A780]">&ldquo;{SITE_INFO.tagline}&rdquo;</p>

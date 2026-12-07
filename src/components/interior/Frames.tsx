@@ -6,6 +6,7 @@ import {
   MarshHorizonSilhouette,
   NauticalChartOverlay,
 } from "@/components/CoastalDecorations";
+import PhotoView from "@/components/interior/PhotoView";
 import { legacyImageSrc } from "@/lib/legacyImage";
 
 export function Band({
@@ -150,7 +151,7 @@ export function FramedPhoto({
   return (
     <div className="group rounded-2xl overflow-hidden bg-[#FDFBF7] border border-[#849481]/50 hover:border-[#BF754C] shadow-[0_22px_46px_-22px_rgba(21,43,39,0.28),0_4px_12px_-4px_rgba(21,43,39,0.08)] hover:shadow-[0_30px_58px_-18px_rgba(21,43,39,0.36)] transition-all duration-300 hover:-translate-y-1 p-2.5">
       <div className={`relative ${aspect} rounded-xl overflow-hidden ${contain ? "bg-[#F4EFE6]" : "bg-[#152B27]"}`}>
-        <img
+        <PhotoView
           src={legacyImageSrc(file)}
           alt={alt}
           className={`w-full h-full ${contain ? "object-contain" : "object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"}`}
@@ -181,7 +182,7 @@ export function PhotoGrid({
         >
           <div className={captions ? "p-2.5 pb-0" : "p-2.5"}>
             <div className={`${aspect} rounded-xl overflow-hidden bg-[#152B27]`}>
-              <img
+              <PhotoView
                 src={legacyImageSrc(image.file || "")}
                 alt={image.alt || ""}
                 className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"

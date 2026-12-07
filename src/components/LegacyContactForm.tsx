@@ -1,6 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { formatPhoneInput, PHONE_PATTERN, PHONE_TITLE } from "@/lib/phone";
 
 const FIELDS = [
   { name: "name", label: "Name", required: true, type: "text" },
@@ -12,6 +14,7 @@ const FIELDS = [
 
 export default function LegacyContactForm() {
   const router = useRouter();
+  const [phone, setPhone] = useState("");
 
   return (
     <form
@@ -39,7 +42,13 @@ export default function LegacyContactForm() {
               name={field.name}
               type="tel"
               required
+              inputMode="tel"
+              autoComplete="tel"
               placeholder="(999) 999-9999"
+              pattern={PHONE_PATTERN}
+              title={PHONE_TITLE}
+              value={phone}
+              onChange={(event) => setPhone(formatPhoneInput(event.target.value))}
               className="mt-1.5 w-full px-3.5 py-2.5 rounded-lg bg-[#FBF8F3] border border-[#849481]/40 focus:border-[#BF754C] focus:ring-2 focus:ring-[#BF754C]/20 focus:outline-none text-sm text-[#26302E]"
             />
           ) : (

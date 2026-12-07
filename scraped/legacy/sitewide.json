@@ -1,0 +1,32 @@
+{
+  "source": "Rendered header and footer on https://www.neworleansstylefishingcharters.com/contact-us/. These are shared across the site, not homepage body copy.",
+  "nav": [
+    { "label": "Charter Info", "url": "https://www.neworleansstylefishingcharters.com/louisiana-fishing-trips-charter-info/" },
+    { "label": "Amenities", "url": "https://www.neworleansstylefishingcharters.com/amenities/" },
+    { "label": "Lodging", "url": "https://www.neworleansstylefishingcharters.com/lodging/" },
+    { "label": "FAQs", "url": "https://www.neworleansstylefishingcharters.com/fishing-charter-faqs/" },
+    { "label": "Gallery", "url": "https://www.neworleansstylefishingcharters.com/new-orleans-fishing-charter-gallery/" },
+    { "label": "Blog", "url": "https://www.neworleansstylefishingcharters.com/fishing-blog/" },
+    { "label": "Location", "url": "https://www.neworleansstylefishingcharters.com/new-orleans-fishing-location/" },
+    { "label": "Contact Us", "url": "https://www.neworleansstylefishingcharters.com/contact-us/" }
+  ],
+  "phone": "(504) 416-5896",
+  "phoneHref": "tel:5044165896",
+  "email": "info@neworleansstylefishingcharters.com",
+  "address": "4811 Privateer Blvd Suite 100, Barataria, LA 70036",
+  "mapUrl": "https://goo.gl/maps/kTftBAX5fDKDx1N87",
+  "social": [
+    { "label": "Facebook", "url": "https://www.facebook.com/neworleansstylefishingcharters" },
+    { "label": "Instagram", "url": "https://www.instagram.com/neworleansstylefishingcharters" },
+    { "label": "YouTube", "url": "https://www.youtube.com/c/NewOrleansStyleFishingChartersLafitte" },
+    { "label": "Twitter", "url": "https://twitter.com/Nawlins_style" }
+  ],
+  "footer": {
+    "heading": "Get in touch",
+    "contactHeading": "Contact Details",
+    "connectHeading": "Let’s Connect",
+    "copyright": "© 2026 New Orleans Style Fishing Charters, LLC",
+    "privacyPolicy": "https://www.neworleansstylefishingcharters.com/privacy-policy-2/",
+    "managedBy": { "label": "Website Managed by Trellis Marketing", "url": "https://trellismktg.com/" }
+  }
+}

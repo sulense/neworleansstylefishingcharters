@@ -1,35 +1,46 @@
 import type { Metadata } from "next";
 import InteriorPage from "@/components/InteriorPage";
-import LocationSection from "@/components/LocationSection";
-import { SITE_INFO } from "@/data/charterData";
+import record from "../../../scraped/legacy/pages/new-orleans-fishing-location.json";
 
 export const metadata: Metadata = {
-  title: "Location | New Orleans Style Fishing Charters",
-  description:
-    "Charters leave Joe's Landing in Lafitte, about 20 miles south of New Orleans. Round-trip transportation is available.",
+  title: "Location Map & Directions | New Orleans Style Fishing Charters",
+  description: record.blocks[1]?.text || record.title,
 };
+
+const copy = record.blocks.map((block) => block.text);
+const steps = copy.slice(3, 13);
 
 export default function LocationPage() {
   return (
-    <InteriorPage
-      eyebrow="Joe's Landing · Lafitte"
-      title="Where We Launch"
-      lede="All charters leave Joe's Landing in Barataria, about 20 miles and 35 to 45 minutes south of downtown New Orleans."
-    >
-      <div className="-mx-4 sm:-mx-6 lg:-mx-8">
-        <LocationSection />
-      </div>
-      <div className="mt-2 rounded-2xl bg-white border border-[#849481]/35 p-6">
-        <h2 className="font-display text-2xl font-bold text-[#203F39]">Getting here without a car</h2>
-        <p className="mt-3 text-[#455350] leading-relaxed">
-          Uber and Lyft can drop you off, but return rides from Lafitte are usually out of range.
-          Call {SITE_INFO.transportPartner.contact} at Gone Fishing Transportation,{" "}
-          <a href={SITE_INFO.transportPartner.phoneHref} className="font-bold text-[#203F39] hover:text-[#BF754C]">
-            {SITE_INFO.transportPartner.phone}
-          </a>
-          , and mention Captain Jason for round-trip service from New Orleans.
-        </p>
-        <p className="mt-3 text-sm text-[#455350]">{SITE_INFO.address}</p>
+    <InteriorPage title={copy[0]} lede={copy[1]}>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
+        <div className="flex flex-col">
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-[35px] font-bold text-[#203F39] tracking-tight leading-[1.16]">{copy[2]}</h2>
+          <ol className="mt-6 flex-1 rounded-2xl overflow-hidden bg-[#FDFBF7] border border-[#849481]/50 hover:border-[#BF754C] shadow-[0_22px_46px_-22px_rgba(21,43,39,0.28)] transition-colors duration-300">
+            {steps.map((step, index) => (
+              <li key={step} className="flex gap-4 px-4 sm:px-5 py-4 border-b border-[#849481]/20 last:border-b-0">
+                <span className="w-8 h-8 rounded-full bg-[#203F39] text-[#E5A780] font-display text-sm font-bold flex items-center justify-center shrink-0">
+                  {index + 1}
+                </span>
+                <p className="pt-1 text-sm sm:text-[15px] text-[#455350] leading-relaxed">{step}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="flex flex-col gap-4 lg:gap-6">
+          <div className="relative flex-1 min-h-[420px] sm:min-h-[520px] rounded-2xl overflow-hidden border-2 border-[#849481]/60 shadow-[0_24px_50px_-18px_rgba(32,63,57,0.28)] bg-[#1D3530]">
+            <iframe
+              title={copy[13]}
+              src={record.mapEmbed}
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+              className="absolute inset-0 w-full h-full"
+            />
+          </div>
+          <p className="rounded-2xl bg-[#152B27] text-[#F6F1E7] px-5 py-5 text-sm sm:text-[15px] leading-relaxed text-center">{copy[13]}</p>
+        </div>
       </div>
     </InteriorPage>
   );

@@ -168,7 +168,7 @@ export default function HeroSection() {
       </div>
 
       {/* CONTAINED TWO-COLUMN HERO WITH FAR-LEFT MARGIN FOR BOURBON ST. FISHERMAN */}
-      <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:pl-36 lg:pr-8 xl:pl-36 xl:pr-8 w-full">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:pl-52 xl:pr-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 xl:gap-10 items-center">
           {/* LEFT COLUMN: Brief Editorial Copy + Bourbon St. Fisherman H1 + CTAs + Capt. Jason Card */}
           <div className="lg:col-span-7 text-[#F6F1E7]">

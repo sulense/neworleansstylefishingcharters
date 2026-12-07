@@ -14,7 +14,7 @@ const IMG_H = 614;
 const BOX_W = 110;
 const BOX_H = (BOX_W * IMG_H) / IMG_W; // 174.97px
 const SCALE = BOX_W / IMG_W;
-const BOX_LEFT = -120; // Positioned far left outside the H1 flush-left edge
+const BOX_LEFT = -180; // Sits in the left margin, clear of the headline
 const BOX_TOP = -14;
 const PIVOT_X = 183; // Fisherman's upper hand gripping the rod
 const PIVOT_Y = 320;
@@ -25,8 +25,9 @@ const TIP_DY = TIP_Y - PIVOT_Y;
 const ORIGIN_X_PCT = `${((PIVOT_X / IMG_W) * 100).toFixed(2)}%`;
 const ORIGIN_Y_PCT = `${((PIVOT_Y / IMG_H) * 100).toFixed(2)}%`;
 
-// Target anchor on the left vertical stem of the serif "E" in "Experience Louisiana"
+// Hook stops in the margin, short of the headline, so the line never crosses the letters
 const HOOK_END_Y = 30;
+const HOOK_CLEARANCE = 28;
 
 export default function AnimatedHeroHeading() {
   const prefersReduced = useReducedMotion();
@@ -58,7 +59,7 @@ export default function AnimatedHeroHeading() {
 
     const startX = BOX_LEFT + rotTipX * SCALE;
     const startY = BOX_TOP + rotTipY * SCALE;
-    const endX = Math.max(2, px + 3);
+    const endX = px - HOOK_CLEARANCE;
     const endY = HOOK_END_Y;
 
     const tension = Math.min(1, Math.max(0, (-deg - 2) / 11));
@@ -101,9 +102,9 @@ export default function AnimatedHeroHeading() {
       return;
     }
 
-    // On mobile/tablet (<1024px) where far-left fisherman is hidden, run a clean single right-to-left fade-in
+    // Below 1280px the left column is too narrow for the fisherman, so the heading fades in on its own
     const isDesktop =
-      typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches;
+      typeof window !== "undefined" && window.matchMedia("(min-width: 1280px)").matches;
     if (!isDesktop) {
       pullX.set(36);
       h1Opacity.set(0);
@@ -146,6 +147,10 @@ export default function AnimatedHeroHeading() {
   useEffect(() => {
     setHasMounted(true);
     runReelInSequence();
+    const desktop = window.matchMedia("(min-width: 1280px)");
+    const onChange = () => runReelInSequence();
+    desktop.addEventListener("change", onChange);
+    return () => desktop.removeEventListener("change", onChange);
   }, [runReelInSequence]);
 
   return (
@@ -161,7 +166,7 @@ export default function AnimatedHeroHeading() {
             opacity: fishermanOpacity,
             x: fishermanX,
           }}
-          className="hidden lg:block absolute pointer-events-none drop-shadow-[0_6px_14px_rgba(0,0,0,0.6)]"
+          className="hidden xl:block absolute pointer-events-none drop-shadow-[0_6px_14px_rgba(0,0,0,0.6)]"
         >
           <img
             src="/images/real/bourbon-fisherman-base.png"
@@ -189,7 +194,7 @@ export default function AnimatedHeroHeading() {
         <motion.svg
           style={{ opacity: ropeOpacity }}
           aria-hidden="true"
-          className="hidden lg:block pointer-events-none absolute left-0 top-0 w-full h-full overflow-visible z-20"
+          className="hidden pointer-events-none absolute left-0 top-0 w-full h-full overflow-visible z-20"
         >
           <defs>
             <linearGradient

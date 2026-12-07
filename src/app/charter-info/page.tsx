@@ -1,95 +1,153 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import InteriorPage from "@/components/InteriorPage";
-import { SITE_INFO } from "@/data/charterData";
+import { Band, FramedPhoto, SectionHeading } from "@/components/interior/Frames";
+import record from "../../../scraped/legacy/pages/louisiana-fishing-trips-charter-info.json";
 
 export const metadata: Metadata = {
-  title: "Charter Info | New Orleans Style Fishing Charters",
-  description:
-    "Private 5-hour New Orleans inshore fishing charters from Joe's Landing in Lafitte. Pricing, what's included, and the cancellation policy.",
+  title: "Fishing Charter Info | New Orleans Style Fishing Charters",
+  description: record.blocks[10]?.text || record.title,
 };
 
+const copy = record.blocks.map((block) => block.text);
+
 const RATES = [
-  { people: "1–2 people", price: "$550", note: "All inclusive. Total cost, not per person." },
-  { people: "3 people", price: "$600", note: "All inclusive. Total cost, not per person." },
-  { people: "4 people", price: "$650", note: "All inclusive. Total cost, not per person." },
-  { people: "", price: "", note: "More than 4 anglers will call for multi-boat prices." },
+  { people: copy[2], price: copy[3], note: copy[4] },
+  { people: copy[5], price: copy[6] },
+  { people: copy[7], price: copy[8] },
 ];
 
 const INCLUDED = [
-  { title: "Boat & Captain", detail: "Including all gas and oil." },
-  { title: "Fishing Equipment", detail: "Rod, reel, bait, and tackle." },
-  { title: "Cleaning & Packing", detail: "Your catch will be ready to cook and enjoy." },
+  { title: copy[16], detail: copy[17] },
+  { title: copy[18], detail: copy[19] },
+  { title: copy[20], detail: copy[21] },
+];
+
+const INCLUDED_ICONS = [
+  "/images/art/included/boat-captain.png",
+  "/images/art/included/rods-tackle.png",
+  "/images/art/included/fish-cleaning.png",
 ];
 
 export default function CharterInfoPage() {
+  const photos = record.images.filter((image) => image.file && !/marina-\d+/i.test(image.file));
+
   return (
-    <InteriorPage
-      eyebrow="Lafitte, Louisiana"
-      title="Fishing Charter Info"
-      lede="Your New Orleans fishing charter begins at safe light from Joe's Landing and runs for 5 hours. Evening charters are also available. Call for more information."
-    >
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        {RATES.map((rate) => (
-          <div key={rate.people || rate.note} className="rounded-2xl bg-[#FAF6EE] border border-[#849481]/40 px-4 py-6 text-center">
-            {rate.people ? (
-              <p className="text-sm font-bold uppercase tracking-wider text-[#BF754C] whitespace-nowrap">{rate.people}</p>
-            ) : null}
-            {rate.price ? (
-              <p className="mt-2 font-display text-5xl font-bold text-[#203F39] whitespace-nowrap">{rate.price}</p>
-            ) : null}
-            <p
-              className={
-                rate.price
-                  ? "mt-2 text-sm text-[#455350] whitespace-nowrap"
-                  : "mt-3 font-display text-lg font-bold text-[#203F39] leading-snug"
-              }
+    <InteriorPage title={copy[0]} padBottom={false} flushTop>
+      <Band tone="green" seam={false}>
+        <SectionHeading title={copy[1]} light />
+        <div className="mt-8 lg:mt-11 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-6 max-w-6xl mx-auto items-stretch">
+          {RATES.map((card) => {
+            const amount = card.price.replace("$", "");
+            return (
+              <article
+                key={card.people}
+                className="group relative h-full w-full rounded-2xl overflow-hidden bg-[#FAF6EE] text-[#26302E] border border-[#E5D7C3]/75 hover:border-[#BF754C] shadow-[0_26px_54px_-18px_rgba(4,14,12,0.68),0_4px_14px_-4px_rgba(4,14,12,0.28)] hover:shadow-[0_34px_64px_-16px_rgba(4,14,12,0.78),0_0_28px_-6px_rgba(191,117,76,0.28)] transition-all duration-300 ease-out hover:-translate-y-2 flex flex-col text-center"
+              >
+                <div className="relative w-full bg-gradient-to-b from-[#1A3832] to-[#132924] px-6 py-5 border-b-2 border-[#BF754C]/65 group-hover:border-[#BF754C] transition-colors">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E5A780]/50 to-transparent"
+                  />
+                  <h3 className="font-display text-xl sm:text-[22px] font-bold text-[#F6F1E7] group-hover:text-[#F4D5B8] transition-colors tracking-tight leading-none whitespace-nowrap">
+                    {card.people}
+                  </h3>
+                </div>
+                <div className="relative flex-1 w-full px-7 pt-8 pb-8 flex flex-col items-center justify-center">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-3 rounded-xl border border-[#849481]/25 group-hover:border-[#BF754C]/35 transition-colors"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(191,117,76,0.085),transparent_68%)] opacity-70 group-hover:opacity-100 transition-opacity"
+                  />
+                  <div className="relative inline-flex items-start justify-center leading-none whitespace-nowrap">
+                    <span className="font-display text-2xl sm:text-[27px] font-bold text-[#BF754C] mt-1.5 mr-1">$</span>
+                    <span className="font-display text-[48px] xl:text-[58px] font-bold text-[#203F39] tracking-[-0.03em]">
+                      {amount}
+                    </span>
+                  </div>
+                  <div className={`relative mt-5 w-full min-h-[4.75rem] ${card.note ? "" : "invisible"}`} aria-hidden={card.note ? undefined : true}>
+                    <div className="flex items-center justify-center gap-2.5 w-full">
+                      <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#849481]/50 group-hover:to-[#BF754C]/60 transition-colors" />
+                      <span className="w-1.5 h-1.5 rotate-45 bg-[#BF754C] transition-transform duration-300 group-hover:scale-125" />
+                      <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#849481]/50 group-hover:to-[#BF754C]/60 transition-colors" />
+                    </div>
+                    <p className="mt-4 text-[13px] sm:text-sm text-[#43524E] font-medium tracking-[0.01em] leading-snug">
+                      {card.note}
+                    </p>
+                  </div>
+                </div>
+                <div className="h-[3px] w-full bg-gradient-to-r from-[#203F39]/15 via-[#BF754C]/70 to-[#203F39]/15 opacity-75 group-hover:opacity-100 transition-opacity" />
+              </article>
+            );
+          })}
+          <article className="group relative h-full w-full rounded-2xl overflow-hidden bg-[#FAF6EE] text-[#26302E] border border-[#E5D7C3]/75 hover:border-[#BF754C] shadow-[0_26px_54px_-18px_rgba(4,14,12,0.68),0_4px_14px_-4px_rgba(4,14,12,0.28)] hover:shadow-[0_34px_64px_-16px_rgba(4,14,12,0.78),0_0_28px_-6px_rgba(191,117,76,0.28)] transition-all duration-300 ease-out hover:-translate-y-2 flex flex-col text-center">
+            <div className="relative flex-1 w-full px-7 pt-8 pb-8 flex flex-col items-center justify-center">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-3 rounded-xl border border-[#849481]/25 group-hover:border-[#BF754C]/35 transition-colors"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(191,117,76,0.085),transparent_68%)] opacity-70 group-hover:opacity-100 transition-opacity"
+              />
+              <p className="relative max-w-[15rem] font-display text-lg sm:text-xl font-bold text-[#203F39] tracking-tight leading-snug hyphens-none">
+                More than 4 anglers will call for <span className="block mt-1">multi-boat prices.</span>
+              </p>
+            </div>
+            <div className="h-[3px] w-full bg-gradient-to-r from-[#203F39]/15 via-[#BF754C]/70 to-[#203F39]/15 opacity-75 group-hover:opacity-100 transition-opacity" />
+          </article>
+        </div>
+      </Band>
+
+      <section className="relative z-10 pt-16 lg:pt-20 pb-28 lg:pb-36">
+        <SectionHeading title={copy[9]} />
+        {photos.length ? (
+          <div className="mt-8 lg:mt-11 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto">
+            {photos.map((image) => (
+              <FramedPhoto key={image.file} file={image.file || ""} alt={image.alt || ""} contain aspect="aspect-square" />
+            ))}
+          </div>
+        ) : null}
+        <div className="mt-8 lg:mt-10 max-w-3xl mx-auto space-y-4 text-center">
+          <p className="font-display text-xl sm:text-2xl text-[#203F39] leading-snug">{copy[10]}</p>
+          <p className="text-[15px] sm:text-base text-[#455350] leading-[1.75]">{copy[13]}</p>
+          <p className="text-[15px] sm:text-base text-[#455350] leading-[1.75]">{copy[14]}</p>
+        </div>
+        <div className="mt-8 lg:mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto items-stretch">
+          <article className="h-full rounded-2xl bg-[#FDFBF7] border border-[#849481]/50 hover:border-[#BF754C] shadow-[0_22px_46px_-22px_rgba(21,43,39,0.28)] transition-all duration-300 hover:-translate-y-1 p-6 sm:p-7 text-center">
+            <p className="text-[15px] sm:text-base text-[#455350] leading-relaxed">{copy[11]}</p>
+          </article>
+          <article className="h-full rounded-2xl bg-[#152B27] text-[#F6F1E7] shadow-[0_22px_46px_-22px_rgba(21,43,39,0.45)] transition-all duration-300 hover:-translate-y-1 p-6 sm:p-7 text-center">
+            <p className="text-[15px] sm:text-base leading-relaxed">{copy[12]}</p>
+          </article>
+        </div>
+      </section>
+
+      <Band tone="green" wave={false}>
+        <SectionHeading title={copy[15]} light />
+        <div className="mt-8 lg:mt-11 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-5xl mx-auto items-stretch">
+          {INCLUDED.map((item, index) => (
+            <article
+              key={item.title}
+              className="group h-full rounded-2xl bg-[#162D29]/85 border border-[#849481]/45 hover:border-[#E5A780]/75 p-7 text-center flex flex-col items-center shadow-[0_18px_36px_-16px_rgba(6,16,14,0.4)] transition-all duration-300 hover:-translate-y-1"
             >
-              {rate.note}
-            </p>
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-10 space-y-4 text-[15px] sm:text-base leading-relaxed text-[#3D4A47]">
-        <p>
-          Captain Jason and his team of licensed captains take you on a private five-hour charter
-          aboard 22 to 25 ft custom bay boats. Each boat holds up to four anglers, and multi-boat
-          trips are available for larger groups with advance notice.
-        </p>
-        <p>
-          Fishing isn&apos;t just for the experienced. If you have only fished a few times, or this
-          is your first time, Captain Jason can have you reeling in fish in no time. A visit to New
-          Orleans isn&apos;t complete until you have fished the marsh and bayous of Lafitte.
-        </p>
-        <p>
-          A Louisiana fishing license is required for anyone 18 and older and can be purchased in
-          advance through the Louisiana Wildlife and Fisheries license site. A ${SITE_INFO.deposit}{" "}
-          deposit is required to reserve the boat for the day. A seven-day advance cancellation
-          notice is required for return of the full deposit.
-        </p>
-      </div>
-
-      <h2 className="mt-12 font-display text-2xl sm:text-3xl font-bold text-[#203F39]">
-        Charter fees cover
-      </h2>
-      <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
-        {INCLUDED.map((item) => (
-          <div key={item.title} className="rounded-2xl bg-[#152B27] text-[#F6F1E7] px-5 py-5">
-            <h3 className="font-display text-lg font-bold">{item.title}</h3>
-            <p className="mt-2 text-sm text-[#F6F1E7]/85">{item.detail}</p>
-          </div>
-        ))}
-      </div>
-
-      <p className="mt-8 text-[#455350]">
-        Round-trip transportation from downtown is available, and lodging and fishing packages can
-        be arranged.{" "}
-        <Link href="/contact" className="font-bold text-[#BF754C] hover:text-[#203F39]">
-          Request a date
-        </Link>{" "}
-        or call {SITE_INFO.phone}.
-      </p>
+              <img
+                src={INCLUDED_ICONS[index]}
+                alt=""
+                aria-hidden="true"
+                width={96}
+                height={96}
+                className="w-24 h-24 mb-5 rounded-full shadow-[0_14px_28px_-12px_rgba(0,0,0,0.65)] ring-1 ring-[#E5A780]/25 group-hover:ring-[#E5A780]/70 transition-all duration-300 group-hover:scale-105 group-hover:-rotate-3"
+              />
+              <h3 className="font-display text-xl font-bold text-[#F6F1E7]">{item.title}</h3>
+              <div className="mt-3 h-[2px] w-10 rounded-full bg-[#BF754C]" />
+              <p className="mt-3 text-sm sm:text-[15px] text-[#F6F1E7]/80 leading-relaxed">{item.detail}</p>
+            </article>
+          ))}
+        </div>
+      </Band>
     </InteriorPage>
   );
 }

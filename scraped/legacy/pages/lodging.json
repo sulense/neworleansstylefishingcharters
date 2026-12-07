@@ -1,0 +1,167 @@
+{
+  "url": "https://www.neworleansstylefishingcharters.com/lodging/",
+  "slug": "lodging",
+  "title": "Lodging",
+  "blocks": [
+    {
+      "type": "h1",
+      "text": "Lodging"
+    },
+    {
+      "type": "h1",
+      "text": "New Orleans Style Fishing Charters has a guest house available to rent."
+    },
+    {
+      "type": "h2",
+      "text": "Amenities"
+    },
+    {
+      "type": "li",
+      "text": "Both rooms have TVs that are streaming-ready."
+    },
+    {
+      "type": "li",
+      "text": "Sleeps up to 8"
+    },
+    {
+      "type": "li",
+      "text": "Wi-Fi"
+    },
+    {
+      "type": "li",
+      "text": "Washer/ dryer"
+    },
+    {
+      "type": "li",
+      "text": "Coffee pot, microwave, and bbq pit."
+    },
+    {
+      "type": "text",
+      "text": "2 bedrooms, 1 1/2 baths"
+    },
+    {
+      "type": "text",
+      "text": "Master bedroom"
+    },
+    {
+      "type": "text",
+      "text": "1 queen bed"
+    },
+    {
+      "type": "text",
+      "text": "1 twin over full bunk bed"
+    },
+    {
+      "type": "text",
+      "text": "1 twin over twin bunk bed"
+    },
+    {
+      "type": "text",
+      "text": "Bedroom 2"
+    },
+    {
+      "type": "text",
+      "text": "1 full bed"
+    },
+    {
+      "type": "text",
+      "text": "$200 a night for up to 4 guests, $25 a night for any guest more than 4 up to 8."
+    },
+    {
+      "type": "text",
+      "text": "There is an additional $75 per stay cleaning fee."
+    }
+  ],
+  "images": [
+    {
+      "source": "https://www.neworleansstylefishingcharters.com/wp-content/uploads/2023/08/IMG_4564-800x1067-1.jpg",
+      "alt": "Outdoor Patio in New Orleans Style Fishing Charters Guest House",
+      "file": "scraped/legacy/images/c379fd75-IMG_4564-800x1067-1.jpg"
+    },
+    {
+      "source": "https://www.neworleansstylefishingcharters.com/wp-content/uploads/2023/08/IMG_4952-scaled-1-400x284.jpg",
+      "alt": "Exterior of New Orleans Style Fishing Charters Guest House",
+      "file": "scraped/legacy/images/5dc131da-IMG_4952-scaled-1-400x284.jpg"
+    },
+    {
+      "source": "https://www.neworleansstylefishingcharters.com/wp-content/uploads/2023/09/IMG_5546-400x284.jpg",
+      "alt": "Exterior of New Orleans Style Fishing Charters Guest House",
+      "file": "scraped/legacy/images/9225b27b-IMG_5546-400x284.jpg"
+    },
+    {
+      "source": "https://www.neworleansstylefishingcharters.com/wp-content/uploads/2023/08/image01-scaled-1-400x284.jpeg",
+      "alt": "Exterior in New Orleans Style Fishing Charters Guest House",
+      "file": "scraped/legacy/images/1c2bf6f2-image01-scaled-1-400x284.jpeg"
+    },
+    {
+      "source": "https://www.neworleansstylefishingcharters.com/wp-content/uploads/2023/08/IMG_4564-800x1067-1-400x284.jpg",
+      "alt": "Outdoor Patio in New Orleans Style Fishing Charters Guest House",
+      "file": "scraped/legacy/images/b536960f-IMG_4564-800x1067-1-400x284.jpg"
+    },
+    {
+      "source": "https://www.neworleansstylefishingcharters.com/wp-content/uploads/2023/08/IMG_4565-800x600-1-400x284.jpg",
+      "alt": "Outdoor Patio in New Orleans Style Fishing Charters Guest House",
+      "file": "scraped/legacy/images/57801dd0-IMG_4565-800x600-1-400x284.jpg"
+    },
+    {
+      "source": "https://www.neworleansstylefishingcharters.com/wp-content/uploads/2023/08/image31-800x600-1-400x284.jpeg",
+      "alt": "Kitchen in New Orleans Style Fishing Charters Guest House",
+      "file": "scraped/legacy/images/babfe1bf-image31-800x600-1-400x284.jpeg"
+    },
+    {
+      "source": "https://www.neworleansstylefishingcharters.com/wp-content/uploads/2023/08/IMG_4563-800x600-1-400x284.jpg",
+      "alt": "Living Room and Dining Area in New Orleans Style Fishing Charters Guest House",
+      "file": "scraped/legacy/images/d7534b56-IMG_4563-800x600-1-400x284.jpg"
+    },
+    {
+      "source": "https://www.neworleansstylefishingcharters.com/wp-content/uploads/2023/08/image0-1-800x600-1-400x284.jpeg",
+      "alt": "Living Room in New Orleans Style Fishing Charters Guest House",
+      "file": "scraped/legacy/images/dbd4c0eb-image0-1-800x600-1-400x284.jpeg"
+    },
+    {
+      "source": "https://www.neworleansstylefishingcharters.com/wp-content/uploads/2023/09/IMG_5550-400x284.jpg",
+      "alt": "Living Room in New Orleans Style Fishing Charters Guest House",
+      "file": "scraped/legacy/images/1b3f9f45-IMG_5550-400x284.jpg"
+    },
+    {
+      "source": "https://www.neworleansstylefishingcharters.com/wp-content/uploads/2023/08/IMG_4580-scaled-1-400x284.jpg",
+      "alt": "Bedroom in New Orleans Style Fishing Charters Guest House",
+      "file": "scraped/legacy/images/089a85e8-IMG_4580-scaled-1-400x284.jpg"
+    },
+    {
+      "source": "https://www.neworleansstylefishingcharters.com/wp-content/uploads/2023/09/IMG_5555-400x284.jpg",
+      "alt": "Bathroom in New Orleans Style Fishing Charters Guest Lodging",
+      "file": "scraped/legacy/images/29b6e060-IMG_5555-400x284.jpg"
+    },
+    {
+      "source": "https://www.neworleansstylefishingcharters.com/wp-content/uploads/2023/08/image0-scaled-1-400x284.jpeg",
+      "alt": "Bathroom in New Orleans Style Fishing Charters Guest House",
+      "file": "scraped/legacy/images/e12f479f-image0-scaled-1-400x284.jpeg"
+    },
+    {
+      "source": "https://www.neworleansstylefishingcharters.com/wp-content/uploads/2023/08/image1-800x600-1-400x284.jpeg",
+      "alt": "Bedroom in New Orleans Style Fishing Charters Guest House",
+      "file": "scraped/legacy/images/aadeccee-image1-800x600-1-400x284.jpeg"
+    },
+    {
+      "source": "https://www.neworleansstylefishingcharters.com/wp-content/uploads/2023/08/image21-800x600-1-400x284.jpeg",
+      "alt": "Kitchen in New Orleans Style Fishing Charters Guest House",
+      "file": "scraped/legacy/images/57cf1503-image21-800x600-1-400x284.jpeg"
+    },
+    {
+      "source": "https://www.neworleansstylefishingcharters.com/wp-content/uploads/2023/08/image2-800x1067-1-400x284.jpeg",
+      "alt": "Bathroom in New Orleans Style Fishing Charters Guest House",
+      "file": "scraped/legacy/images/f4b48c6e-image2-800x1067-1-400x284.jpeg"
+    },
+    {
+      "source": "https://www.neworleansstylefishingcharters.com/wp-content/uploads/2023/08/image3-800x1067-1-400x284.jpeg",
+      "alt": "Bathroom in New Orleans Style Fishing Charters Guest House",
+      "file": "scraped/legacy/images/da72e1e0-image3-800x1067-1-400x284.jpeg"
+    },
+    {
+      "source": "https://www.neworleansstylefishingcharters.com/wp-content/uploads/2023/08/image4-800x1067-1-400x284.jpeg",
+      "alt": "Bathroom in New Orleans Style Fishing Charters Guest House",
+      "file": "scraped/legacy/images/1b66a1df-image4-800x1067-1-400x284.jpeg"
+    }
+  ]
+}

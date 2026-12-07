@@ -1,0 +1,570 @@
+{
+  "source": "https://www.neworleansstylefishingcharters.com",
+  "scrapedAt": "2026-12-04T16:35:42.519Z",
+  "excluded": [
+    "https://www.neworleansstylefishingcharters.com/"
+  ],
+  "pageCount": 12,
+  "postCount": 66,
+  "imageCount": 423,
+  "imageFailures": 36,
+  "emptyText": [],
+  "errors": [],
+  "notes": [
+    "Homepage https://www.neworleansstylefishingcharters.com/ is excluded.",
+    "36 image URLs returned 404 on the old host and on the current domain, including the unsuffixed upload name. Those files are marked download failed on the post and were not replaced.",
+    "The contact form is the shared footer Gravity Form. Its fields are stored on pages/contact-us.json under form.",
+    "The location page map embed is stored on pages/new-orleans-fishing-location.json under mapEmbed.",
+    "Shared header and footer details are in sitewide.json."
+  ],
+  "pages": [
+    {
+      "slug": "sitemap",
+      "url": "https://www.neworleansstylefishingcharters.com/sitemap/",
+      "title": "Sitemap",
+      "blocks": 3,
+      "images": 1
+    },
+    {
+      "slug": "privacy-policy",
+      "url": "https://www.neworleansstylefishingcharters.com/privacy-policy/",
+      "title": "Privacy Policy",
+      "blocks": 69,
+      "images": 1
+    },
+    {
+      "slug": "thank-you",
+      "url": "https://www.neworleansstylefishingcharters.com/thank-you/",
+      "title": "Thank You",
+      "blocks": 40,
+      "images": 13
+    },
+    {
+      "slug": "privacy-policy-2",
+      "url": "https://www.neworleansstylefishingcharters.com/privacy-policy-2/",
+      "title": "Privacy Policy",
+      "blocks": 69,
+      "images": 1
+    },
+    {
+      "slug": "new-orleans-fishing-charter-gallery",
+      "url": "https://www.neworleansstylefishingcharters.com/new-orleans-fishing-charter-gallery/",
+      "title": "Fishing Charter Photo Gallery",
+      "blocks": 3,
+      "images": 19
+    },
+    {
+      "slug": "new-orleans-fishing-location",
+      "url": "https://www.neworleansstylefishingcharters.com/new-orleans-fishing-location/",
+      "title": "Location Map & Directions",
+      "blocks": 14,
+      "images": 0
+    },
+    {
+      "slug": "fishing-blog",
+      "url": "https://www.neworleansstylefishingcharters.com/fishing-blog/",
+      "title": "Fishing Blog",
+      "blocks": 55,
+      "images": 18
+    },
+    {
+      "slug": "amenities",
+      "url": "https://www.neworleansstylefishingcharters.com/amenities/",
+      "title": "Amenities",
+      "blocks": 32,
+      "images": 3
+    },
+    {
+      "slug": "lodging",
+      "url": "https://www.neworleansstylefishingcharters.com/lodging/",
+      "title": "Lodging",
+      "blocks": 17,
+      "images": 18
+    },
+    {
+      "slug": "contact-us",
+      "url": "https://www.neworleansstylefishingcharters.com/contact-us/",
+      "title": "Contact Us",
+      "blocks": 2,
+      "images": 1
+    },
+    {
+      "slug": "louisiana-fishing-trips-charter-info",
+      "url": "https://www.neworleansstylefishingcharters.com/louisiana-fishing-trips-charter-info/",
+      "title": "Fishing Charter Info",
+      "blocks": 25,
+      "images": 5
+    },
+    {
+      "slug": "fishing-charter-faqs",
+      "url": "https://www.neworleansstylefishingcharters.com/fishing-charter-faqs/",
+      "title": "Fishing Charter FAQs",
+      "blocks": 65,
+      "images": 1
+    }
+  ],
+  "posts": [
+    {
+      "slug": "august-8-9",
+      "url": "https://www.neworleansstylefishingcharters.com/august-8-9/",
+      "title": "August 8-9",
+      "blocks": 7,
+      "images": 1
+    },
+    {
+      "slug": "february-262010-gearing-up-for-fishing-season",
+      "url": "https://www.neworleansstylefishingcharters.com/february-262010-gearing-up-for-fishing-season/",
+      "title": "February 26,2010 – Gearing Up for Fishing Season",
+      "blocks": 5,
+      "images": 1
+    },
+    {
+      "slug": "march-12-2010-windy-weather-reds",
+      "url": "https://www.neworleansstylefishingcharters.com/march-12-2010-windy-weather-reds/",
+      "title": "March 12, 2010 – Windy Weather Reds",
+      "blocks": 6,
+      "images": 1
+    },
+    {
+      "slug": "march-30-2010-big-fish",
+      "url": "https://www.neworleansstylefishingcharters.com/march-30-2010-big-fish/",
+      "title": "MARCH 30, 2010 BIG FISH",
+      "blocks": 7,
+      "images": 1
+    },
+    {
+      "slug": "april-4-2010-easter-sunday",
+      "url": "https://www.neworleansstylefishingcharters.com/april-4-2010-easter-sunday/",
+      "title": "April 4, 2010 – Easter Sunday",
+      "blocks": 7,
+      "images": 1
+    },
+    {
+      "slug": "april-9-and-10-arkansas-boys-and-lafitte-red-fish",
+      "url": "https://www.neworleansstylefishingcharters.com/april-9-and-10-arkansas-boys-and-lafitte-red-fish/",
+      "title": "APRIL 9 and 10 – ARKANSAS BOYS AND LAFITTE RED FISH",
+      "blocks": 7,
+      "images": 2
+    },
+    {
+      "slug": "april-17-march-17-2010-lafitte-red-fish",
+      "url": "https://www.neworleansstylefishingcharters.com/april-17-march-17-2010-lafitte-red-fish/",
+      "title": "APRIL 17 -MARCH 17, 2010: LAFITTE RED FISH",
+      "blocks": 5,
+      "images": 1
+    },
+    {
+      "slug": "lafitte-fishing-waters-closed",
+      "url": "https://www.neworleansstylefishingcharters.com/lafitte-fishing-waters-closed/",
+      "title": "Lafitte Fishing Waters Closed",
+      "blocks": 5,
+      "images": 1
+    },
+    {
+      "slug": "march-17-2011-barataria-bull-reds",
+      "url": "https://www.neworleansstylefishingcharters.com/march-17-2011-barataria-bull-reds/",
+      "title": "March 17, 2011 Barataria Bull Reds",
+      "blocks": 5,
+      "images": 2
+    },
+    {
+      "slug": "3262011-windy-and-rough-in-lafitte",
+      "url": "https://www.neworleansstylefishingcharters.com/3262011-windy-and-rough-in-lafitte/",
+      "title": "3/26/2011 WINDY AND ROUGH IN LAFITTE",
+      "blocks": 5,
+      "images": 1
+    },
+    {
+      "slug": "3292011-iowa-vs-bull-reds",
+      "url": "https://www.neworleansstylefishingcharters.com/3292011-iowa-vs-bull-reds/",
+      "title": "3/29/2011 IOWA VS. BULL REDS",
+      "blocks": 5,
+      "images": 4
+    },
+    {
+      "slug": "6-12011-fish-are-on-fire",
+      "url": "https://www.neworleansstylefishingcharters.com/6-12011-fish-are-on-fire/",
+      "title": "6-12-2011 FISH ARE ON FIRE!!!!",
+      "blocks": 5,
+      "images": 5
+    },
+    {
+      "slug": "6-19-2011-fun-weekend-fishing",
+      "url": "https://www.neworleansstylefishingcharters.com/6-19-2011-fun-weekend-fishing/",
+      "title": "6-19-2011 FUN WEEKEND FISHING",
+      "blocks": 5,
+      "images": 5
+    },
+    {
+      "slug": "6-26-2011-pic-from-the-weekend",
+      "url": "https://www.neworleansstylefishingcharters.com/6-26-2011-pic-from-the-weekend/",
+      "title": "6-26-2011 PIC FROM THE WEEKEND",
+      "blocks": 4,
+      "images": 7
+    },
+    {
+      "slug": "7-5-2011-4th-of-july-week-in-lafitte",
+      "url": "https://www.neworleansstylefishingcharters.com/7-5-2011-4th-of-july-week-in-lafitte/",
+      "title": "7-5-2011 4th OF JULY WEEK IN LAFITTE",
+      "blocks": 8,
+      "images": 1
+    },
+    {
+      "slug": "8-4-2011-pics-of-the-week",
+      "url": "https://www.neworleansstylefishingcharters.com/8-4-2011-pics-of-the-week/",
+      "title": "8-4-2011 pics of the week",
+      "blocks": 4,
+      "images": 5
+    },
+    {
+      "slug": "pics-from-recent-trips",
+      "url": "https://www.neworleansstylefishingcharters.com/pics-from-recent-trips/",
+      "title": "PICS FROM RECENT TRIPS",
+      "blocks": 4,
+      "images": 10
+    },
+    {
+      "slug": "more-pics-for-the-week",
+      "url": "https://www.neworleansstylefishingcharters.com/more-pics-for-the-week/",
+      "title": "MORE PICS FOR THE WEEK",
+      "blocks": 4,
+      "images": 5
+    },
+    {
+      "slug": "4-30-12-mr-denise-and-mrs-debbie-landry",
+      "url": "https://www.neworleansstylefishingcharters.com/4-30-12-mr-denise-and-mrs-debbie-landry/",
+      "title": "4-30-12 Mr Denise and Mrs Debbie Landry",
+      "blocks": 4,
+      "images": 6
+    },
+    {
+      "slug": "5-15-2012-california-boy-fishing-red-fish-in-new-orleans",
+      "url": "https://www.neworleansstylefishingcharters.com/5-15-2012-california-boy-fishing-red-fish-in-new-orleans/",
+      "title": "5-15-2012 CALIFORNIA BOY FISHING RED FISH IN NEW ORLEANS",
+      "blocks": 7,
+      "images": 1
+    },
+    {
+      "slug": "red-fish-and-speckle-trout-in-new-orleans",
+      "url": "https://www.neworleansstylefishingcharters.com/red-fish-and-speckle-trout-in-new-orleans/",
+      "title": "RED FISH AND SPECKLE TROUT IN NEW ORLEANS",
+      "blocks": 8,
+      "images": 5
+    },
+    {
+      "slug": "speckle-trout-in-new-orleans-new-orleans-fishing-report-123014",
+      "url": "https://www.neworleansstylefishingcharters.com/speckle-trout-in-new-orleans-new-orleans-fishing-report-123014/",
+      "title": "Speckle Trout In New Orleans! – New Orleans Fishing Report 12/30/14",
+      "blocks": 11,
+      "images": 5
+    },
+    {
+      "slug": "happy-8th-birthday-grant-new-orleans-fishing-report-372015",
+      "url": "https://www.neworleansstylefishingcharters.com/happy-8th-birthday-grant-new-orleans-fishing-report-372015/",
+      "title": "Happy 8th Birthday Grant ! / New Orleans Fishing Report 3/7/2015",
+      "blocks": 12,
+      "images": 7
+    },
+    {
+      "slug": "catching-red-fish-and-black-drum-in-lafitte-new-orleans-fishing-reports-5132015",
+      "url": "https://www.neworleansstylefishingcharters.com/catching-red-fish-and-black-drum-in-lafitte-new-orleans-fishing-reports-5132015/",
+      "title": "Catching Red Fish and Black Drum in Lafitte / New Orleans Fishing Reports 5/13/2015",
+      "blocks": 12,
+      "images": 8
+    },
+    {
+      "slug": "happy-new-year-fishing-in-new-orleans-new-orleans-fishing-report-12302015",
+      "url": "https://www.neworleansstylefishingcharters.com/happy-new-year-fishing-in-new-orleans-new-orleans-fishing-report-12302015/",
+      "title": "Happy New Year Fishing In New Orleans / New Orleans Fishing Report 12/30/2015",
+      "blocks": 14,
+      "images": 5
+    },
+    {
+      "slug": "not-flooded-fishing-new-orleans",
+      "url": "https://www.neworleansstylefishingcharters.com/not-flooded-fishing-new-orleans/",
+      "title": "Not Flooded We're Fishing In New Orleans",
+      "blocks": 13,
+      "images": 24
+    },
+    {
+      "slug": "happy-holidays-yall",
+      "url": "https://www.neworleansstylefishingcharters.com/happy-holidays-yall/",
+      "title": "Happy Holidays Y'all !!",
+      "blocks": 14,
+      "images": 41
+    },
+    {
+      "slug": "good-fishing-promoted-warm-winter",
+      "url": "https://www.neworleansstylefishingcharters.com/good-fishing-promoted-warm-winter/",
+      "title": "Good fishing promoted by warm winter",
+      "blocks": 13,
+      "images": 19
+    },
+    {
+      "slug": "making-memories-march-fishing-in-new-orleans",
+      "url": "https://www.neworleansstylefishingcharters.com/making-memories-march-fishing-in-new-orleans/",
+      "title": "Making Memories March Fishing in New Orleans",
+      "blocks": 13,
+      "images": 8
+    },
+    {
+      "slug": "new-orleans-fishing-spring-break",
+      "url": "https://www.neworleansstylefishingcharters.com/new-orleans-fishing-spring-break/",
+      "title": "New Orleans Fishing for Spring Break!!",
+      "blocks": 13,
+      "images": 8
+    },
+    {
+      "slug": "new-orleans-fishing-march-madness-2",
+      "url": "https://www.neworleansstylefishingcharters.com/new-orleans-fishing-march-madness-2/",
+      "title": "New Orleans Fishing March Madness",
+      "blocks": 12,
+      "images": 5
+    },
+    {
+      "slug": "happy-mardi-gras-fishing",
+      "url": "https://www.neworleansstylefishingcharters.com/happy-mardi-gras-fishing/",
+      "title": "Happy Mardi Gras Fishing!",
+      "blocks": 13,
+      "images": 8
+    },
+    {
+      "slug": "happy-mardi-gras-time-fish",
+      "url": "https://www.neworleansstylefishingcharters.com/happy-mardi-gras-time-fish/",
+      "title": "Happy Mardi Gras – Time to Fish!",
+      "blocks": 12,
+      "images": 9
+    },
+    {
+      "slug": "catching-new-year-red-fish",
+      "url": "https://www.neworleansstylefishingcharters.com/catching-new-year-red-fish/",
+      "title": "Catching the New Year Red Fish!",
+      "blocks": 13,
+      "images": 2
+    },
+    {
+      "slug": "happy-holidays-bayou",
+      "url": "https://www.neworleansstylefishingcharters.com/happy-holidays-bayou/",
+      "title": "Happy Holidays From The Bayou",
+      "blocks": 12,
+      "images": 30
+    },
+    {
+      "slug": "april-fishing-for-red-fish-and-specks",
+      "url": "https://www.neworleansstylefishingcharters.com/april-fishing-for-red-fish-and-specks/",
+      "title": "April Fishing for Red Fish and Specks",
+      "blocks": 14,
+      "images": 5
+    },
+    {
+      "slug": "ohio-couple-reeling-in-reds",
+      "url": "https://www.neworleansstylefishingcharters.com/ohio-couple-reeling-in-reds/",
+      "title": "Ohio couple reeling in reds",
+      "blocks": 12,
+      "images": 2
+    },
+    {
+      "slug": "10-tips-for-first-time-anglers-on-a-fishing-charter",
+      "url": "https://www.neworleansstylefishingcharters.com/10-tips-for-first-time-anglers-on-a-fishing-charter/",
+      "title": "10 Tips for First-Time Anglers on a Fishing Charter",
+      "blocks": 35,
+      "images": 5
+    },
+    {
+      "slug": "happy-new-year",
+      "url": "https://www.neworleansstylefishingcharters.com/happy-new-year/",
+      "title": "Happy New Year",
+      "blocks": 14,
+      "images": 5
+    },
+    {
+      "slug": "fishing-on-the-bayou-2022",
+      "url": "https://www.neworleansstylefishingcharters.com/fishing-on-the-bayou-2022/",
+      "title": "Fishing on the bayou 2022",
+      "blocks": 16,
+      "images": 4
+    },
+    {
+      "slug": "july-fishing-is-hot-catching-red-fish",
+      "url": "https://www.neworleansstylefishingcharters.com/july-fishing-is-hot-catching-red-fish/",
+      "title": "July Fishing is Hot Catching Red Fish",
+      "blocks": 15,
+      "images": 6
+    },
+    {
+      "slug": "fishing-after-hurricane-ida",
+      "url": "https://www.neworleansstylefishingcharters.com/fishing-after-hurricane-ida/",
+      "title": "Fishing after Hurricane Ida",
+      "blocks": 15,
+      "images": 3
+    },
+    {
+      "slug": "cook-ya-catch-sheepshead",
+      "url": "https://www.neworleansstylefishingcharters.com/cook-ya-catch-sheepshead/",
+      "title": "Lemon Baked Sheepshead Recipe",
+      "blocks": 28,
+      "images": 3
+    },
+    {
+      "slug": "summer-fishing-moving-right-along",
+      "url": "https://www.neworleansstylefishingcharters.com/summer-fishing-moving-right-along/",
+      "title": "Summer Fishing Moving Right Along",
+      "blocks": 15,
+      "images": 5
+    },
+    {
+      "slug": "post-hurricane-barry-report",
+      "url": "https://www.neworleansstylefishingcharters.com/post-hurricane-barry-report/",
+      "title": "Post Hurricane Barry Report",
+      "blocks": 15,
+      "images": 4
+    },
+    {
+      "slug": "pennsylvania-and-oklahoma-fishermen-catching-reds",
+      "url": "https://www.neworleansstylefishingcharters.com/pennsylvania-and-oklahoma-fishermen-catching-reds/",
+      "title": "Pennsylvania and Oklahoma fishermen catching reds",
+      "blocks": 12,
+      "images": 3
+    },
+    {
+      "slug": "summer-time-sizzling-action",
+      "url": "https://www.neworleansstylefishingcharters.com/summer-time-sizzling-action/",
+      "title": "Summer Time Sizzling Action",
+      "blocks": 11,
+      "images": 28
+    },
+    {
+      "slug": "2023-fishing-great-start",
+      "url": "https://www.neworleansstylefishingcharters.com/2023-fishing-great-start/",
+      "title": "2023 Fishing is Off to a Great Start",
+      "blocks": 14,
+      "images": 4
+    },
+    {
+      "slug": "choose-perfect-fishing-charter",
+      "url": "https://www.neworleansstylefishingcharters.com/choose-perfect-fishing-charter/",
+      "title": "How to Choose the Perfect Fishing Charter",
+      "blocks": 28,
+      "images": 3
+    },
+    {
+      "slug": "redfish-a-louisiana-favorite",
+      "url": "https://www.neworleansstylefishingcharters.com/redfish-a-louisiana-favorite/",
+      "title": "Redfish: A Louisiana Favorite",
+      "blocks": 19,
+      "images": 4
+    },
+    {
+      "slug": "2024-fishing-recap",
+      "url": "https://www.neworleansstylefishingcharters.com/2024-fishing-recap/",
+      "title": "Thanks for an Amazing Year of Fishing in 2024 – A Look Back and A Look Ahead",
+      "blocks": 26,
+      "images": 4
+    },
+    {
+      "slug": "jazz-fest-fishing-in-new-orleans",
+      "url": "https://www.neworleansstylefishingcharters.com/jazz-fest-fishing-in-new-orleans/",
+      "title": "Jazz Fest Fishing",
+      "blocks": 14,
+      "images": 4
+    },
+    {
+      "slug": "what-to-bring-on-a-new-orleans-fishing-charter",
+      "url": "https://www.neworleansstylefishingcharters.com/what-to-bring-on-a-new-orleans-fishing-charter/",
+      "title": "What to Bring on a New Orleans Fishing Charter",
+      "blocks": 17,
+      "images": 3
+    },
+    {
+      "slug": "august-new-orleans-fishing-report",
+      "url": "https://www.neworleansstylefishingcharters.com/august-new-orleans-fishing-report/",
+      "title": "August Fishing Report",
+      "blocks": 15,
+      "images": 3
+    },
+    {
+      "slug": "april-brings-boxes-of-fish-to-the-dock-new-orleans-fishing-report-4816",
+      "url": "https://www.neworleansstylefishingcharters.com/april-brings-boxes-of-fish-to-the-dock-new-orleans-fishing-report-4816/",
+      "title": "April Brings Boxes of fish to the dock ? Fishing Report 4/8/16",
+      "blocks": 13,
+      "images": 22
+    },
+    {
+      "slug": "quick-recap-of-this-weeks-fishing-new-orleans-fishing-report-71615",
+      "url": "https://www.neworleansstylefishingcharters.com/quick-recap-of-this-weeks-fishing-new-orleans-fishing-report-71615/",
+      "title": "Quick Recap of This Week's Fishing / Fishing Report 7/16/15",
+      "blocks": 13,
+      "images": 9
+    },
+    {
+      "slug": "catching-speckle-trout-red-fish-in-new-orleans-new-orleans-fishing-report-6315",
+      "url": "https://www.neworleansstylefishingcharters.com/catching-speckle-trout-red-fish-in-new-orleans-new-orleans-fishing-report-6315/",
+      "title": "Catching Speckle Trout & Red Fish in New Orleans / Fishing Report 6/3/15",
+      "blocks": 13,
+      "images": 13
+    },
+    {
+      "slug": "mr-mike-and-mr-tony-fishing-in-new-orleans-new-orleans-fishing-report-4815",
+      "url": "https://www.neworleansstylefishingcharters.com/mr-mike-and-mr-tony-fishing-in-new-orleans-new-orleans-fishing-report-4815/",
+      "title": "Mr Mike and Mr Tony – Fishing Report 4/8/15",
+      "blocks": 11,
+      "images": 7
+    },
+    {
+      "slug": "new-orleans-fishing-report-8-14-2014-good-times-lots-of-action-and-southern-hospitality",
+      "url": "https://www.neworleansstylefishingcharters.com/new-orleans-fishing-report-8-14-2014-good-times-lots-of-action-and-southern-hospitality/",
+      "title": "Fishing Report 8-14-2014/ Good Times ,Lots Of Action ,and Southern Hospitality",
+      "blocks": 17,
+      "images": 10
+    },
+    {
+      "slug": "fishing-new-orleans-august",
+      "url": "https://www.neworleansstylefishingcharters.com/fishing-new-orleans-august/",
+      "title": "New Orleans in August",
+      "blocks": 12,
+      "images": 24
+    },
+    {
+      "slug": "3-28-12-mr-mark-and-matt-fishing-new-orleans",
+      "url": "https://www.neworleansstylefishingcharters.com/3-28-12-mr-mark-and-matt-fishing-new-orleans/",
+      "title": "3-28-12 Mr Mark and Matt",
+      "blocks": 5,
+      "images": 4
+    },
+    {
+      "slug": "5-3-12-iowa-guys-fishing-new-orleans-red-fish",
+      "url": "https://www.neworleansstylefishingcharters.com/5-3-12-iowa-guys-fishing-new-orleans-red-fish/",
+      "title": "5-3-12 Iowa Guys Fishing for Red Fish",
+      "blocks": 8,
+      "images": 4
+    },
+    {
+      "slug": "4th-of-july-fishing-in-new-orleans-with-a-bang",
+      "url": "https://www.neworleansstylefishingcharters.com/4th-of-july-fishing-in-new-orleans-with-a-bang/",
+      "title": "4th Of July Fishing With A Bang",
+      "blocks": 5,
+      "images": 3
+    },
+    {
+      "slug": "a-review-of-april-and-may-new-orleans-fishing",
+      "url": "https://www.neworleansstylefishingcharters.com/a-review-of-april-and-may-new-orleans-fishing/",
+      "title": "A review of April and May: Report",
+      "blocks": 10,
+      "images": 24
+    },
+    {
+      "slug": "fall-fishing-in-south-louisiana-redfish-speckled-trout",
+      "url": "https://www.neworleansstylefishingcharters.com/fall-fishing-in-south-louisiana-redfish-speckled-trout/",
+      "title": "Fall Fishing in South Louisiana: Chasing Redfish and Speckled Trout with Capt. Jason",
+      "blocks": 119,
+      "images": 2
+    },
+    {
+      "slug": "why-fish-in-lafitte-when-visiting-new-orleans",
+      "url": "https://www.neworleansstylefishingcharters.com/why-fish-in-lafitte-when-visiting-new-orleans/",
+      "title": "Why Fish in Lafitte When Visiting New Orleans?",
+      "blocks": 25,
+      "images": 2
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "url": "https://www.neworleansstylefishingcharters.com/sitemap/",
+  "slug": "sitemap",
+  "title": "Sitemap",
+  "blocks": [
+    {
+      "type": "h1",
+      "text": "Sitemap"
+    },
+    {
+      "type": "p",
+      "text": "[wp-realtime-sitemap]"
+    },
+    {
+      "type": "p",
+      "text": "I’m Captain Jason Shilling, owner and fishing guide of New Orleans Style Fishing Charters. I fish the back water marsh, lakes, bays, and bayous of Lafitte, Louisiana for red fish and speckle trout. Located just 40 mins south of New Orleans, Lafitte is home to some of the finest inshore fishing the New Orleans area has to offer. I've been fishing these waters my whole life and know how to show y’all the true meaning of southern hospitality, good times, and lots of action."
+    }
+  ],
+  "images": [
+    {
+      "source": "https://www.neworleansstylefishingcharters.com/wp-content/uploads/2023/09/Jason-circle-1.png",
+      "alt": ""
+    }
+  ]
+}

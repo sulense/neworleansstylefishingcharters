@@ -1,52 +1,108 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { CalendarCheck, Phone } from "@phosphor-icons/react/dist/ssr";
 import Navbar from "@/components/Navbar";
-import { NAV_ITEMS, SITE_INFO } from "@/data/charterData";
+import SiteFooter from "@/components/SiteFooter";
+import AnimatedFishingRopeDivider from "@/components/AnimatedFishingRopeDivider";
+import {
+  BayouStampWatermark,
+  CoastalWaveDivider,
+  CompassRoseWatermark,
+  MarshHorizonSilhouette,
+  NauticalChartOverlay,
+} from "@/components/CoastalDecorations";
+import { SITE_INFO } from "@/data/charterData";
 
 interface InteriorPageProps {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   lede?: string;
-  children: ReactNode;
+  children?: ReactNode;
+  padBottom?: boolean;
+  flushTop?: boolean;
 }
 
-export default function InteriorPage({ eyebrow, title, lede, children }: InteriorPageProps) {
+export default function InteriorPage({ eyebrow, title, lede, children, padBottom = true, flushTop = false }: InteriorPageProps) {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F1E7] text-[#26302E]">
+    <div className="relative min-h-screen flex flex-col bg-oyster-cream text-[#26302E] overflow-x-clip">
       <Navbar />
 
-      <main className="flex-1 px-4 sm:px-6 lg:px-8 pt-44 sm:pt-48 pb-20">
-        <div className="max-w-5xl mx-auto">
-          <span className="block text-xs uppercase tracking-[0.22em] font-bold text-[#BF754C]">
-            {eyebrow}
-          </span>
-          <h1 className="mt-2 font-display text-4xl sm:text-5xl font-bold text-[#203F39] tracking-tight leading-[1.12]">
-            {title}
-          </h1>
-          {lede && (
-            <p className="mt-4 max-w-3xl text-[#455350] text-base sm:text-lg leading-relaxed">{lede}</p>
-          )}
-          <div className="mt-10">{children}</div>
+      <main className="relative flex-1">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <NauticalChartOverlay dark={false} />
         </div>
+        <header className="relative z-20 pt-44 sm:pt-48 pb-28 lg:pb-36">
+          <CompassRoseWatermark
+            color="#203F39"
+            className="absolute -top-10 -right-24 w-[380px] h-[380px] opacity-[0.05] hidden md:block"
+          />
+          <BayouStampWatermark className="animate-float-stamp hidden lg:block absolute top-28 left-8 w-36 h-36 text-[#849481] opacity-[0.1]" />
+          <MarshHorizonSilhouette
+            color="#203F39"
+            className="pointer-events-none absolute bottom-6 inset-x-0 h-28 opacity-55"
+          />
+          <img
+            src="/images/art/marsh-cattails.png"
+            alt=""
+            aria-hidden="true"
+            className="animate-marsh-sway hidden 2xl:block pointer-events-none select-none absolute bottom-2 -left-8 w-40 opacity-65"
+          />
+          <div className="hidden 2xl:block pointer-events-none absolute bottom-2 -right-8 w-40 -scale-x-100">
+            <img
+              src="/images/art/marsh-cattails.png"
+              alt=""
+              aria-hidden="true"
+              className="animate-marsh-sway-delayed w-full select-none opacity-65"
+            />
+          </div>
+          <CoastalWaveDivider
+            fillColor="#203F39"
+            midColor="#3B5D54"
+            backColor="#849481"
+            crestColor="#E5A780"
+            className="absolute -bottom-px inset-x-0 z-20"
+          />
+          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
+            {eyebrow ? (
+              <span className="block text-xs uppercase tracking-[0.22em] font-bold text-[#BF754C]">
+                {eyebrow}
+              </span>
+            ) : null}
+            <h1 className="mt-2.5 font-display text-4xl sm:text-5xl lg:text-[52px] font-bold text-[#203F39] tracking-tight leading-[1.12]">
+              {title}
+            </h1>
+            {lede ? (
+              <p className="mt-4 max-w-3xl mx-auto text-base sm:text-lg text-[#495754] leading-relaxed">{lede}</p>
+            ) : null}
+          </div>
+        </header>
+
+        {children ? (
+          <div className={`relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ${flushTop ? "" : "pt-16 lg:pt-20"} ${padBottom ? "pb-16 lg:pb-20" : ""}`}>{children}</div>
+        ) : (
+          <div className="pb-16" />
+        )}
       </main>
 
-      <footer className="bg-[#152B27] text-[#F6F1E7]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col gap-6">
-          <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
-            {NAV_ITEMS.map((item) => (
-              <Link key={item.href} href={item.href} className="hover:text-[#E5A780] transition-colors">
-                {item.label}
-              </Link>
-            ))}
-          </div>
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-sm text-[#F6F1E7]/80">
-            <a href={SITE_INFO.phoneHref} className="font-bold text-[#E6B18E] hover:text-white">
-              {SITE_INFO.phone}
-            </a>
-            <p>© {new Date().getFullYear()} {SITE_INFO.name}. All rights reserved.</p>
-          </div>
-        </div>
-      </footer>
+      <AnimatedFishingRopeDivider />
+      <SiteFooter />
+
+      <div className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-[#F6F1E7]/95 backdrop-blur-md border-t border-[#849481]/35 px-3 py-2.5 flex items-center gap-2.5 shadow-[0_-8px_24px_rgba(21,43,39,0.16)]">
+        <a
+          href={SITE_INFO.phoneHref}
+          className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-lg bg-[#203F39] text-[#F6F1E7] text-xs font-bold uppercase tracking-wider"
+        >
+          <Phone className="w-4 h-4 text-[#E5A780]" />
+          Call Now
+        </a>
+        <Link
+          href="/contact"
+          className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-lg bg-[#BF754C] text-white text-xs font-bold uppercase tracking-wider"
+        >
+          <CalendarCheck className="w-4 h-4" />
+          Book Charter
+        </Link>
+      </div>
     </div>
   );
 }

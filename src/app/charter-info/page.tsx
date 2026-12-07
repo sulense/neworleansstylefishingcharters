@@ -13,8 +13,8 @@ const copy = record.blocks.map((block) => block.text);
 
 const RATES = [
   { people: copy[2], price: copy[3], note: copy[4] },
-  { people: copy[5], price: copy[6] },
-  { people: copy[7], price: copy[8] },
+  { people: copy[5], price: copy[6], note: copy[4] },
+  { people: copy[7], price: copy[8], note: copy[4] },
 ];
 
 const INCLUDED = [
@@ -36,7 +36,7 @@ export default function CharterInfoPage() {
     <InteriorPage title={copy[0]} padBottom={false} flushTop>
       <Band tone="green" seam={false}>
         <SectionHeading title={copy[1]} light />
-        <div className="mt-8 lg:mt-11 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-6 max-w-6xl mx-auto items-stretch">
+        <div className="mt-8 lg:mt-11 grid grid-cols-1 sm:grid-cols-3 gap-5 lg:gap-6 max-w-5xl mx-auto items-stretch">
           {RATES.map((card, index) => {
             const amount = card.price.replace("$", "");
             return (
@@ -68,40 +68,20 @@ export default function CharterInfoPage() {
                       {amount}
                     </span>
                   </div>
-                  <div className={`relative mt-5 w-full min-h-[4.75rem] ${card.note ? "" : "invisible"}`} aria-hidden={card.note ? undefined : true}>
-                    <div className="flex items-center justify-center gap-2.5 w-full">
-                      <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#849481]/50 group-hover:to-[#BF754C]/60 transition-colors" />
-                      <span className="w-1.5 h-1.5 rotate-45 bg-[#BF754C] transition-transform duration-300 group-hover:scale-125" />
-                      <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#849481]/50 group-hover:to-[#BF754C]/60 transition-colors" />
-                    </div>
-                    <p className="mt-4 text-[13px] sm:text-sm text-[#43524E] font-medium tracking-[0.01em] leading-snug">
-                      {card.note}
-                    </p>
+                  <div className="relative mt-5 flex items-center justify-center gap-2.5 w-full">
+                    <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#849481]/50 group-hover:to-[#BF754C]/60 transition-colors" />
+                    <span className="w-1.5 h-1.5 rotate-45 bg-[#BF754C] transition-transform duration-300 group-hover:scale-125" />
+                    <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#849481]/50 group-hover:to-[#BF754C]/60 transition-colors" />
                   </div>
+                  <p className="relative mt-4 text-[13px] sm:text-sm text-[#43524E] font-medium tracking-[0.01em] leading-snug">
+                    {card.note}
+                  </p>
                 </div>
                 <div className="h-[3px] w-full bg-gradient-to-r from-[#203F39]/15 via-[#BF754C]/70 to-[#203F39]/15 opacity-75 group-hover:opacity-100 transition-opacity" />
               </article>
               </Reveal>
             );
           })}
-          <Reveal className="h-full" y={20} duration={0.5} margin="-40px" delay={0.24}>
-          <article className="group relative h-full w-full rounded-2xl overflow-hidden bg-[#FAF6EE] text-[#26302E] border border-[#E5D7C3]/75 hover:border-[#BF754C] shadow-[0_26px_54px_-18px_rgba(4,14,12,0.68),0_4px_14px_-4px_rgba(4,14,12,0.28)] hover:shadow-[0_34px_64px_-16px_rgba(4,14,12,0.78),0_0_28px_-6px_rgba(191,117,76,0.28)] transition-all duration-300 ease-out hover:-translate-y-2 flex flex-col text-center">
-            <div className="relative flex-1 w-full px-7 pt-8 pb-8 flex flex-col items-center justify-center">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-3 rounded-xl border border-[#849481]/25 group-hover:border-[#BF754C]/35 transition-colors"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(191,117,76,0.085),transparent_68%)] opacity-70 group-hover:opacity-100 transition-opacity"
-              />
-              <p className="relative max-w-[15rem] font-display text-lg sm:text-xl font-bold text-[#203F39] tracking-tight leading-snug hyphens-none">
-                More than 4 anglers will call for <span className="block mt-1">multi-boat prices.</span>
-              </p>
-            </div>
-            <div className="h-[3px] w-full bg-gradient-to-r from-[#203F39]/15 via-[#BF754C]/70 to-[#203F39]/15 opacity-75 group-hover:opacity-100 transition-opacity" />
-          </article>
-          </Reveal>
         </div>
       </Band>
 
@@ -116,21 +96,22 @@ export default function CharterInfoPage() {
         ) : null}
         <Reveal className="mt-8 lg:mt-10 max-w-3xl mx-auto space-y-4 text-center">
           <p className="font-display text-xl sm:text-2xl text-[#203F39] leading-snug">{copy[10]}</p>
+          <p className="text-[15px] sm:text-base text-[#455350] leading-[1.75]">
+            {copy[11].split("Louisiana Wildlife automated license website")[0]}
+            <a
+              href="http://www.wlf.louisiana.gov/recreational-fishing-licenses"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#203F39] underline decoration-[#BF754C] underline-offset-4 hover:text-[#BF754C]"
+            >
+              Louisiana Wildlife automated license website
+            </a>
+            {copy[11].split("Louisiana Wildlife automated license website")[1]}
+          </p>
+          <p className="text-[15px] sm:text-base text-[#455350] leading-[1.75]">{copy[12]}</p>
           <p className="text-[15px] sm:text-base text-[#455350] leading-[1.75]">{copy[13]}</p>
           <p className="text-[15px] sm:text-base text-[#455350] leading-[1.75]">{copy[14]}</p>
         </Reveal>
-        <div className="mt-8 lg:mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto items-stretch">
-          <Reveal className="h-full" y={18} duration={0.5} margin="-40px">
-          <article className="h-full rounded-2xl bg-[#FDFBF7] border border-[#849481]/50 hover:border-[#BF754C] shadow-[0_22px_46px_-22px_rgba(21,43,39,0.28)] hover:shadow-[0_30px_58px_-18px_rgba(21,43,39,0.36)] transition-all duration-300 hover:-translate-y-1 p-6 sm:p-7 text-center">
-            <p className="text-[15px] sm:text-base text-[#455350] leading-relaxed">{copy[11]}</p>
-          </article>
-          </Reveal>
-          <Reveal className="h-full" y={18} duration={0.5} margin="-40px" delay={0.08}>
-          <article className="h-full rounded-2xl bg-[#152B27] text-[#F6F1E7] shadow-[0_22px_46px_-22px_rgba(21,43,39,0.45)] hover:shadow-[0_30px_58px_-18px_rgba(21,43,39,0.55)] transition-all duration-300 hover:-translate-y-1 p-6 sm:p-7 text-center">
-            <p className="text-[15px] sm:text-base leading-relaxed">{copy[12]}</p>
-          </article>
-          </Reveal>
-        </div>
       </section>
 
       <Band tone="green" wave={false}>
@@ -156,6 +137,11 @@ export default function CharterInfoPage() {
             </Reveal>
           ))}
         </div>
+        <Reveal className="mt-8 lg:mt-10 max-w-3xl mx-auto space-y-3 text-center">
+          <p className="text-[15px] sm:text-base text-[#F6F1E7] leading-relaxed">{copy[22]}</p>
+          <p className="text-[15px] sm:text-base text-[#F6F1E7] leading-relaxed">{copy[23]}</p>
+          <p className="text-[15px] sm:text-base text-[#F6F1E7] leading-relaxed">{copy[24]}</p>
+        </Reveal>
       </Band>
     </InteriorPage>
   );

@@ -46,21 +46,21 @@ const CHARTER_PRICING_CARDS: {
     id: "1-2-anglers",
     title: "1–2 Anglers",
     price: 550,
-    description: "Private 5-hour fishing charter.",
+    description: "All Inclusive – total cost, not per person",
     bookingTierValue: "1–2 Anglers ($550)",
   },
   {
     id: "3-anglers",
     title: "3 Anglers",
     price: 600,
-    description: "Private 5-hour fishing charter.",
+    description: "All Inclusive – total cost, not per person",
     bookingTierValue: "3 Anglers ($600)",
   },
   {
     id: "4-anglers",
     title: "4 Anglers",
     price: 650,
-    description: "Private 5-hour fishing charter.",
+    description: "All Inclusive – total cost, not per person",
     bookingTierValue: "4 Anglers ($650)",
   },
   {
@@ -194,11 +194,7 @@ export default function PricingSection({ onSelectTier }: PricingSectionProps) {
 
         {/* Per-Charter Clarification, $150 Deposit Note & Primary CTA */}
         <div className="mt-8 max-w-xl mx-auto text-center">
-          <p className="text-sm sm:text-base text-[#E5A780]">
-            Pricing is per charter, not per person.
-          </p>
-
-          <p className="mt-3 text-xs sm:text-sm text-[#F6F1E7]/80 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#F6F1E7]/80 leading-relaxed">
             A <strong>${SITE_INFO.deposit} reservation deposit</strong>{" "}
             is required to reserve your charter date.{" "}
             <Link

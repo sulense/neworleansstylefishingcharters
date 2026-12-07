@@ -49,21 +49,21 @@ function getAnglerMeta(count: number) {
     return {
       shortLabel: count === 1 ? "1 Angler" : "2 Anglers",
       rate: "$550",
-      subNote: "Private 5-hour charter · Flat boat rate",
+      subNote: "All Inclusive – total cost, not per person",
     };
   }
   if (count === 3) {
     return {
       shortLabel: "3 Anglers",
       rate: "$600",
-      subNote: "Private 5-hour charter · Flat boat rate",
+      subNote: "All Inclusive – total cost, not per person",
     };
   }
   if (count === 4) {
     return {
       shortLabel: "4 Anglers",
       rate: "$650",
-      subNote: "Private 5-hour charter · Flat boat rate",
+      subNote: "All Inclusive – total cost, not per person",
     };
   }
   return {

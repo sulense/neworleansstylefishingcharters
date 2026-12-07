@@ -53,6 +53,11 @@ function parseFaqs(blocks: Block[]) {
     }
   }
 
+  const sharedNote = rates.find((rate) => rate.note)?.note;
+  if (sharedNote) {
+    for (const rate of rates) rate.note = sharedNote;
+  }
+
   return { sections, rates };
 }
 
@@ -111,7 +116,7 @@ export default function FaqsPage() {
                       <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#849481]/50 group-hover:to-[#BF754C]/60 transition-colors" />
                     </div>
                     <p className="relative mt-4 text-[13px] sm:text-sm text-[#43524E] font-medium tracking-[0.01em] leading-snug">
-                      Private 5-hour fishing charter.
+                      {card.note}
                     </p>
                   </div>
                   <div className="h-[3px] w-full bg-gradient-to-r from-[#203F39]/15 via-[#BF754C]/70 to-[#203F39]/15 opacity-75 group-hover:opacity-100 transition-opacity" />
@@ -120,11 +125,6 @@ export default function FaqsPage() {
               );
             })}
           </div>
-          {rates.some((card) => card.note) ? (
-            <Reveal className="mt-8 text-center text-sm sm:text-base text-[#E5A780]">
-              {rates.find((card) => card.note)?.note}
-            </Reveal>
-          ) : null}
         </Band>
       ) : null}
     </InteriorPage>

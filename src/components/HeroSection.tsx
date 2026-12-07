@@ -23,9 +23,9 @@ const ANGLER_TIERS = [
 ];
 
 function getAnglerMeta(count: number) {
-  if (count <= 2) return { shortLabel: count === 1 ? "1 Angler" : "1–2 Anglers", subNote: "Private 5-hour charter" };
-  if (count === 3) return { shortLabel: "3 Anglers", subNote: "Private 5-hour charter" };
-  if (count === 4) return { shortLabel: "4 Anglers", subNote: "Private 5-hour charter" };
+  if (count <= 2) return { shortLabel: count === 1 ? "1 Angler" : "1–2 Anglers", subNote: "All Inclusive – total cost, not per person" };
+  if (count === 3) return { shortLabel: "3 Anglers", subNote: "All Inclusive – total cost, not per person" };
+  if (count === 4) return { shortLabel: "4 Anglers", subNote: "All Inclusive – total cost, not per person" };
   return { shortLabel: "5+ Anglers", subNote: "Multiple boats coordinated" };
 }
 

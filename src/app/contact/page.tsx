@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Envelope as Mail, MapPin, Phone } from "@phosphor-icons/react/dist/ssr";
 import InteriorPage from "@/components/InteriorPage";
+import Reveal from "@/components/interior/Reveal";
 import LegacyContactForm from "@/components/LegacyContactForm";
 import { CompassRoseWatermark } from "@/components/CoastalDecorations";
 import { SITE_INFO } from "@/data/charterData";
@@ -19,16 +20,19 @@ export default function ContactPage() {
     <InteriorPage title={record.blocks[0].text}>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
         {photo?.file ? (
-          <div className="group h-[380px] sm:h-[460px] rounded-2xl overflow-hidden bg-[#FDFBF7] border border-[#849481]/50 hover:border-[#BF754C] shadow-[0_22px_46px_-22px_rgba(21,43,39,0.28),0_4px_12px_-4px_rgba(21,43,39,0.08)] transition-all duration-300 hover:-translate-y-1 p-2.5">
+          <Reveal from="left" className="h-full">
+          <div className="group h-[380px] sm:h-[460px] rounded-2xl overflow-hidden bg-[#FDFBF7] border border-[#849481]/50 hover:border-[#BF754C] shadow-[0_22px_46px_-22px_rgba(21,43,39,0.28),0_4px_12px_-4px_rgba(21,43,39,0.08)] hover:shadow-[0_30px_58px_-18px_rgba(21,43,39,0.36)] transition-all duration-300 hover:-translate-y-1 p-2.5">
             <img
               src={legacyImageSrc(photo.file)}
               alt={photo.alt || ""}
-              className="w-full h-full object-cover object-center rounded-xl transition-transform duration-700 group-hover:scale-[1.03]"
+              className="w-full h-full object-cover object-center rounded-xl transition-transform duration-700 ease-out group-hover:scale-105"
             />
           </div>
+          </Reveal>
         ) : null}
 
-        <div className="relative rounded-2xl overflow-hidden bg-bayou-green text-[#F6F1E7] px-6 py-8 sm:px-8 flex flex-col justify-center shadow-[0_22px_46px_-22px_rgba(21,43,39,0.45)]">
+        <Reveal from="right" delay={0.08} className="h-full">
+        <div className="relative h-full rounded-2xl overflow-hidden bg-bayou-green text-[#F6F1E7] px-6 py-8 sm:px-8 flex flex-col justify-center shadow-[0_22px_46px_-22px_rgba(21,43,39,0.45)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_58px_-18px_rgba(21,43,39,0.5)]">
           <CompassRoseWatermark color="#E5A780" className="absolute -right-16 -bottom-16 w-64 h-64 opacity-[0.12]" />
           <p className="relative font-display text-2xl sm:text-[28px] font-bold leading-snug">{record.blocks[1].text}</p>
           <ul className="relative mt-6 space-y-3 text-sm sm:text-[15px]">
@@ -59,8 +63,11 @@ export default function ContactPage() {
             </li>
           </ul>
         </div>
+        </Reveal>
       </div>
-      <LegacyContactForm />
+      <Reveal y={18} delay={0.06}>
+        <LegacyContactForm />
+      </Reveal>
     </InteriorPage>
   );
 }

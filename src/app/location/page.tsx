@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { MapPin, NavigationArrow as Navigation, ArrowSquareOut as ExternalLink } from "@phosphor-icons/react/dist/ssr";
 import InteriorPage from "@/components/InteriorPage";
+import Reveal from "@/components/interior/Reveal";
 import { SITE_INFO } from "@/data/charterData";
 import record from "../../../scraped/legacy/pages/new-orleans-fishing-location.json";
 
@@ -16,7 +17,7 @@ export default function LocationPage() {
   return (
     <InteriorPage title={copy[0]} lede={copy[1]}>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
-        <div className="flex flex-col">
+        <Reveal from="left" className="flex flex-col">
           <h2 className="font-display text-2xl sm:text-3xl lg:text-[35px] font-bold text-[#203F39] tracking-tight leading-[1.16]">
             {copy[2]}
           </h2>
@@ -30,9 +31,9 @@ export default function LocationPage() {
               </li>
             ))}
           </ol>
-        </div>
+        </Reveal>
 
-        <div className="flex flex-col gap-4 lg:gap-6">
+        <Reveal from="right" delay={0.08} className="flex flex-col gap-4 lg:gap-6">
           <div className="relative flex-1 min-h-[420px] sm:min-h-[520px] rounded-2xl overflow-hidden border-2 border-[#849481]/60 shadow-[0_24px_50px_-18px_rgba(32,63,57,0.28)] bg-[#1D3530]">
             <iframe
               title={copy[13]}
@@ -66,7 +67,7 @@ export default function LocationPage() {
               Get Directions
             </a>
           </div>
-        </div>
+        </Reveal>
       </div>
     </InteriorPage>
   );

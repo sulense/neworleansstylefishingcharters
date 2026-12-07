@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import InteriorPage from "@/components/InteriorPage";
+import Reveal from "@/components/interior/Reveal";
 import { legacyImageSrc } from "@/lib/legacyImage";
 import { getBlogPost, getBlogPosts } from "@/lib/blogPosts";
 
@@ -26,13 +27,16 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <InteriorPage title={post.title} lede={post.date ? `${post.byline ? `${post.byline} · ` : ""}${post.date}` : undefined}>
+      <Reveal>
       <article className="max-w-3xl mx-auto">
         {lead?.file ? (
-          <img
-            src={legacyImageSrc(lead.file)}
-            alt={lead.alt || ""}
-            className="w-full rounded-2xl border border-[#849481]/45 shadow-[0_22px_46px_-22px_rgba(21,43,39,0.28)] object-cover"
-          />
+          <div className="group overflow-hidden rounded-2xl border border-[#849481]/45 shadow-[0_22px_46px_-22px_rgba(21,43,39,0.28)] hover:border-[#BF754C] hover:shadow-[0_30px_58px_-18px_rgba(21,43,39,0.36)] transition-all duration-300">
+            <img
+              src={legacyImageSrc(lead.file)}
+              alt={lead.alt || ""}
+              className="w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+          </div>
         ) : null}
         <div className={`${lead?.file ? "mt-8 lg:mt-10" : ""} space-y-5`}>
           {post.blocks.map((block, index) => {
@@ -53,16 +57,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         {post.images.length > 1 ? (
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {post.images.slice(1).map((image) => (
-              <img
-                key={image.file}
-                src={legacyImageSrc(image.file || "")}
-                alt={image.alt || ""}
-                className="w-full rounded-2xl border border-[#849481]/45 object-cover"
-              />
+              <div key={image.file} className="group overflow-hidden rounded-2xl border border-[#849481]/45 hover:border-[#BF754C] transition-all duration-300">
+                <img
+                  src={legacyImageSrc(image.file || "")}
+                  alt={image.alt || ""}
+                  className="w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+              </div>
             ))}
           </div>
         ) : null}
       </article>
+      </Reveal>
     </InteriorPage>
   );
 }

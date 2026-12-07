@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Reveal from "@/components/interior/Reveal";
 
 type Block = { type: string; text: string };
 
@@ -116,8 +117,10 @@ function blocksToNodes(blocks: Block[], links: LegalLink[]) {
 export default function LegalDocument({ blocks, links = [] }: { blocks: Block[]; links?: LegalLink[] }) {
   const body = blocks.filter((block, index) => !(index === 0 && block.type === "h1"));
   return (
-    <article className="max-w-3xl mx-auto rounded-2xl bg-[#FDFBF7] border border-[#849481]/50 shadow-[0_22px_46px_-22px_rgba(21,43,39,0.28)] px-5 py-8 sm:px-10 sm:py-12 break-words [overflow-wrap:anywhere]">
-      {blocksToNodes(body, links)}
-    </article>
+    <Reveal>
+      <article className="max-w-3xl mx-auto rounded-2xl bg-[#FDFBF7] border border-[#849481]/50 shadow-[0_22px_46px_-22px_rgba(21,43,39,0.28)] px-5 py-8 sm:px-10 sm:py-12 break-words [overflow-wrap:anywhere]">
+        {blocksToNodes(body, links)}
+      </article>
+    </Reveal>
   );
 }

@@ -39,7 +39,7 @@ export default function PhotoView({
         aria-label={alt ? `View full photo: ${alt}` : "View full photo"}
       >
         <img src={src} alt={alt} className={className} />
-        <span className="pointer-events-none absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full border border-[#F6F1E7]/30 bg-[#203F39]/85 text-[#F6F1E7] opacity-0 scale-90 backdrop-blur-md transition-all duration-300 group-hover/photo:scale-100 group-hover/photo:opacity-100">
+        <span className="pointer-events-none absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full border border-[#F6F1E7]/30 bg-[#203F39]/85 text-[#F6F1E7] opacity-0 scale-90 backdrop-blur-md transition-all duration-300 group-hover:scale-100 group-hover:opacity-100 group-hover/photo:scale-100 group-hover/photo:opacity-100">
           <Maximize2 className="h-3.5 w-3.5" />
         </span>
       </button>

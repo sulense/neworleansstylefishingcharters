@@ -7,6 +7,7 @@ import {
   NauticalChartOverlay,
 } from "@/components/CoastalDecorations";
 import PhotoView from "@/components/interior/PhotoView";
+import Reveal from "@/components/interior/Reveal";
 import { legacyImageSrc } from "@/lib/legacyImage";
 
 export function Band({
@@ -125,7 +126,7 @@ export function SectionHeading({
   light?: boolean;
 }) {
   return (
-    <div className="text-center max-w-3xl mx-auto">
+    <Reveal className="text-center max-w-3xl mx-auto">
       <h2
         className={`font-display text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight leading-[1.15] ${
           light ? "text-[#F6F1E7]" : "text-[#203F39]"
@@ -133,7 +134,7 @@ export function SectionHeading({
       >
         {title}
       </h2>
-    </div>
+    </Reveal>
   );
 }
 
@@ -142,22 +143,26 @@ export function FramedPhoto({
   alt = "",
   contain = false,
   aspect = "aspect-[16/10]",
+  delay = 0,
 }: {
   file: string;
   alt?: string;
   contain?: boolean;
   aspect?: string;
+  delay?: number;
 }) {
   return (
-    <div className="group rounded-2xl overflow-hidden bg-[#FDFBF7] border border-[#849481]/50 hover:border-[#BF754C] shadow-[0_22px_46px_-22px_rgba(21,43,39,0.28),0_4px_12px_-4px_rgba(21,43,39,0.08)] hover:shadow-[0_30px_58px_-18px_rgba(21,43,39,0.36)] transition-all duration-300 hover:-translate-y-1 p-2.5">
-      <div className={`relative ${aspect} rounded-xl overflow-hidden ${contain ? "bg-[#F4EFE6]" : "bg-[#152B27]"}`}>
-        <PhotoView
-          src={legacyImageSrc(file)}
-          alt={alt}
-          className={`w-full h-full ${contain ? "object-contain" : "object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"}`}
-        />
+    <Reveal className="h-full" y={18} duration={0.45} margin="-40px" delay={delay}>
+      <div className="group h-full rounded-2xl overflow-hidden bg-[#FDFBF7] border border-[#849481]/50 hover:border-[#BF754C] shadow-[0_22px_46px_-22px_rgba(21,43,39,0.28),0_4px_12px_-4px_rgba(21,43,39,0.08)] hover:shadow-[0_30px_58px_-18px_rgba(21,43,39,0.36)] transition-all duration-300 hover:-translate-y-1 p-2.5">
+        <div className={`relative ${aspect} rounded-xl overflow-hidden ${contain ? "bg-[#F4EFE6]" : "bg-[#152B27]"}`}>
+          <PhotoView
+            src={legacyImageSrc(file)}
+            alt={alt}
+            className={`w-full h-full ${contain ? "object-contain" : "object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"}`}
+          />
+        </div>
       </div>
-    </div>
+    </Reveal>
   );
 }
 
@@ -175,9 +180,16 @@ export function PhotoGrid({
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
-      {ready.map((image) => (
-        <figure
+      {ready.map((image, index) => (
+        <Reveal
           key={image.file}
+          className="h-full"
+          y={18}
+          duration={0.45}
+          margin="-40px"
+          delay={(index % 3) * 0.08 + Math.floor(index / 3) * 0.05}
+        >
+        <figure
           className="group h-full flex flex-col rounded-2xl overflow-hidden bg-[#FDFBF7] border border-[#849481]/50 hover:border-[#BF754C] shadow-[0_22px_46px_-22px_rgba(21,43,39,0.28),0_4px_12px_-4px_rgba(21,43,39,0.08)] hover:shadow-[0_30px_58px_-18px_rgba(21,43,39,0.36)] transition-all duration-300 hover:-translate-y-1"
         >
           <div className={captions ? "p-2.5 pb-0" : "p-2.5"}>
@@ -185,7 +197,7 @@ export function PhotoGrid({
               <PhotoView
                 src={legacyImageSrc(image.file || "")}
                 alt={image.alt || ""}
-                className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
               />
             </div>
           </div>
@@ -195,6 +207,7 @@ export function PhotoGrid({
             </figcaption>
           ) : null}
         </figure>
+        </Reveal>
       ))}
     </div>
   );
@@ -244,6 +257,7 @@ export function GuestHousePanel({
 }) {
   const [nightly, ...fees] = rates;
   return (
+    <Reveal>
     <div className="max-w-5xl mx-auto overflow-hidden rounded-2xl border border-[#152B27]/20 shadow-[0_22px_44px_-24px_rgba(21,43,39,0.5)]">
       <div className="bg-[#152B27] px-6 py-5 sm:py-6 text-center">
         <p className="font-display text-2xl sm:text-[32px] font-bold text-[#F6F1E7] leading-snug">{houseLine}</p>
@@ -270,6 +284,7 @@ export function GuestHousePanel({
         </div>
       ) : null}
     </div>
+    </Reveal>
   );
 }
 
@@ -285,10 +300,16 @@ export function ChipRow({ items, icons }: { items: string[]; icons?: string[] })
   return (
     <ul className="mt-8 lg:mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-5">
       {items.map((item, index) => (
-        <li
+        <Reveal
           key={item}
-          className="group h-full min-h-[5.25rem] rounded-2xl bg-[#FDFBF7] border border-[#849481]/45 hover:border-[#BF754C] px-4 py-5 text-sm text-[#203F39] leading-snug flex flex-col items-center justify-center text-center shadow-[0_18px_36px_-24px_rgba(21,43,39,0.35)] transition-all duration-300 hover:-translate-y-1"
+          as="li"
+          y={16}
+          duration={0.5}
+          margin="-40px"
+          delay={index * 0.08}
+          className="h-full"
         >
+          <div className="group h-full min-h-[5.25rem] rounded-2xl bg-[#FDFBF7] border border-[#849481]/45 hover:border-[#BF754C] px-4 py-5 text-sm text-[#203F39] leading-snug flex flex-col items-center justify-center text-center shadow-[0_18px_36px_-24px_rgba(21,43,39,0.35)] transition-all duration-300 hover:-translate-y-1">
           {icons?.[index] ? (
             <img
               src={icons[index]}
@@ -299,9 +320,10 @@ export function ChipRow({ items, icons }: { items: string[]; icons?: string[] })
               className="w-20 h-20 mb-3 rounded-full shadow-[0_14px_28px_-12px_rgba(0,0,0,0.45)] ring-1 ring-[#E5A780]/40 group-hover:ring-[#BF754C] transition-all duration-300 group-hover:scale-105 group-hover:-rotate-3"
             />
           ) : null}
-          {icons?.[index] ? <span className="mb-3 h-[2px] w-8 rounded-full bg-[#BF754C]" /> : null}
+          {icons?.[index] ? <span className="mb-3 h-[2px] w-8 rounded-full bg-[#BF754C] group-hover:w-16 transition-all duration-300" /> : null}
           <span>{item}</span>
-        </li>
+          </div>
+        </Reveal>
       ))}
     </ul>
   );

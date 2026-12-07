@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import InteriorPage from "@/components/InteriorPage";
 import { Band, FramedPhoto, SectionHeading } from "@/components/interior/Frames";
+import Reveal from "@/components/interior/Reveal";
 import record from "../../../scraped/legacy/pages/louisiana-fishing-trips-charter-info.json";
 
 export const metadata: Metadata = {
@@ -36,11 +37,11 @@ export default function CharterInfoPage() {
       <Band tone="green" seam={false}>
         <SectionHeading title={copy[1]} light />
         <div className="mt-8 lg:mt-11 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-6 max-w-6xl mx-auto items-stretch">
-          {RATES.map((card) => {
+          {RATES.map((card, index) => {
             const amount = card.price.replace("$", "");
             return (
+              <Reveal key={card.people} className="h-full" y={20} duration={0.5} margin="-40px" delay={index * 0.08}>
               <article
-                key={card.people}
                 className="group relative h-full w-full rounded-2xl overflow-hidden bg-[#FAF6EE] text-[#26302E] border border-[#E5D7C3]/75 hover:border-[#BF754C] shadow-[0_26px_54px_-18px_rgba(4,14,12,0.68),0_4px_14px_-4px_rgba(4,14,12,0.28)] hover:shadow-[0_34px_64px_-16px_rgba(4,14,12,0.78),0_0_28px_-6px_rgba(191,117,76,0.28)] transition-all duration-300 ease-out hover:-translate-y-2 flex flex-col text-center"
               >
                 <div className="relative w-full bg-gradient-to-b from-[#1A3832] to-[#132924] px-6 py-5 border-b-2 border-[#BF754C]/65 group-hover:border-[#BF754C] transition-colors">
@@ -80,8 +81,10 @@ export default function CharterInfoPage() {
                 </div>
                 <div className="h-[3px] w-full bg-gradient-to-r from-[#203F39]/15 via-[#BF754C]/70 to-[#203F39]/15 opacity-75 group-hover:opacity-100 transition-opacity" />
               </article>
+              </Reveal>
             );
           })}
+          <Reveal className="h-full" y={20} duration={0.5} margin="-40px" delay={0.24}>
           <article className="group relative h-full w-full rounded-2xl overflow-hidden bg-[#FAF6EE] text-[#26302E] border border-[#E5D7C3]/75 hover:border-[#BF754C] shadow-[0_26px_54px_-18px_rgba(4,14,12,0.68),0_4px_14px_-4px_rgba(4,14,12,0.28)] hover:shadow-[0_34px_64px_-16px_rgba(4,14,12,0.78),0_0_28px_-6px_rgba(191,117,76,0.28)] transition-all duration-300 ease-out hover:-translate-y-2 flex flex-col text-center">
             <div className="relative flex-1 w-full px-7 pt-8 pb-8 flex flex-col items-center justify-center">
               <div
@@ -98,6 +101,7 @@ export default function CharterInfoPage() {
             </div>
             <div className="h-[3px] w-full bg-gradient-to-r from-[#203F39]/15 via-[#BF754C]/70 to-[#203F39]/15 opacity-75 group-hover:opacity-100 transition-opacity" />
           </article>
+          </Reveal>
         </div>
       </Band>
 
@@ -105,23 +109,27 @@ export default function CharterInfoPage() {
         <SectionHeading title={copy[9]} />
         {photos.length ? (
           <div className="mt-8 lg:mt-11 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto">
-            {photos.map((image) => (
-              <FramedPhoto key={image.file} file={image.file || ""} alt={image.alt || ""} contain aspect="aspect-square" />
+            {photos.map((image, index) => (
+              <FramedPhoto key={image.file} file={image.file || ""} alt={image.alt || ""} contain aspect="aspect-square" delay={index * 0.08} />
             ))}
           </div>
         ) : null}
-        <div className="mt-8 lg:mt-10 max-w-3xl mx-auto space-y-4 text-center">
+        <Reveal className="mt-8 lg:mt-10 max-w-3xl mx-auto space-y-4 text-center">
           <p className="font-display text-xl sm:text-2xl text-[#203F39] leading-snug">{copy[10]}</p>
           <p className="text-[15px] sm:text-base text-[#455350] leading-[1.75]">{copy[13]}</p>
           <p className="text-[15px] sm:text-base text-[#455350] leading-[1.75]">{copy[14]}</p>
-        </div>
+        </Reveal>
         <div className="mt-8 lg:mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto items-stretch">
-          <article className="h-full rounded-2xl bg-[#FDFBF7] border border-[#849481]/50 hover:border-[#BF754C] shadow-[0_22px_46px_-22px_rgba(21,43,39,0.28)] transition-all duration-300 hover:-translate-y-1 p-6 sm:p-7 text-center">
+          <Reveal className="h-full" y={18} duration={0.5} margin="-40px">
+          <article className="h-full rounded-2xl bg-[#FDFBF7] border border-[#849481]/50 hover:border-[#BF754C] shadow-[0_22px_46px_-22px_rgba(21,43,39,0.28)] hover:shadow-[0_30px_58px_-18px_rgba(21,43,39,0.36)] transition-all duration-300 hover:-translate-y-1 p-6 sm:p-7 text-center">
             <p className="text-[15px] sm:text-base text-[#455350] leading-relaxed">{copy[11]}</p>
           </article>
-          <article className="h-full rounded-2xl bg-[#152B27] text-[#F6F1E7] shadow-[0_22px_46px_-22px_rgba(21,43,39,0.45)] transition-all duration-300 hover:-translate-y-1 p-6 sm:p-7 text-center">
+          </Reveal>
+          <Reveal className="h-full" y={18} duration={0.5} margin="-40px" delay={0.08}>
+          <article className="h-full rounded-2xl bg-[#152B27] text-[#F6F1E7] shadow-[0_22px_46px_-22px_rgba(21,43,39,0.45)] hover:shadow-[0_30px_58px_-18px_rgba(21,43,39,0.55)] transition-all duration-300 hover:-translate-y-1 p-6 sm:p-7 text-center">
             <p className="text-[15px] sm:text-base leading-relaxed">{copy[12]}</p>
           </article>
+          </Reveal>
         </div>
       </section>
 
@@ -129,8 +137,8 @@ export default function CharterInfoPage() {
         <SectionHeading title={copy[15]} light />
         <div className="mt-8 lg:mt-11 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-5xl mx-auto items-stretch">
           {INCLUDED.map((item, index) => (
+            <Reveal key={item.title} className="h-full" y={16} duration={0.5} margin="-40px" delay={index * 0.08}>
             <article
-              key={item.title}
               className="group h-full rounded-2xl bg-[#162D29]/85 border border-[#849481]/45 hover:border-[#E5A780]/75 p-7 text-center flex flex-col items-center shadow-[0_18px_36px_-16px_rgba(6,16,14,0.4)] transition-all duration-300 hover:-translate-y-1"
             >
               <img
@@ -142,9 +150,10 @@ export default function CharterInfoPage() {
                 className="w-24 h-24 mb-5 rounded-full shadow-[0_14px_28px_-12px_rgba(0,0,0,0.65)] ring-1 ring-[#E5A780]/25 group-hover:ring-[#E5A780]/70 transition-all duration-300 group-hover:scale-105 group-hover:-rotate-3"
               />
               <h3 className="font-display text-xl font-bold text-[#F6F1E7]">{item.title}</h3>
-              <div className="mt-3 h-[2px] w-10 rounded-full bg-[#BF754C]" />
+              <div className="mt-3 h-[2px] w-10 rounded-full bg-[#BF754C] group-hover:w-16 transition-all duration-300" />
               <p className="mt-3 text-sm sm:text-[15px] text-[#F6F1E7]/80 leading-relaxed">{item.detail}</p>
             </article>
+            </Reveal>
           ))}
         </div>
       </Band>

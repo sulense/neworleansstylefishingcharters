@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import InteriorPage from "@/components/InteriorPage";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import { ChipRow, GuestHousePanel, LODGING_ICONS, PhotoGrid, SectionHeading } from "@/components/interior/Frames";
+import Reveal from "@/components/interior/Reveal";
 import record from "../../../scraped/legacy/pages/lodging.json";
 
 export const metadata: Metadata = {
@@ -30,10 +31,12 @@ export default function LodgingPage() {
         <ChipRow items={amenities} icons={LODGING_ICONS} />
       </section>
 
-      <section className="max-w-3xl mx-auto pt-16 lg:pt-20 text-center">
-        <p className="text-balance font-display text-xl sm:text-2xl font-bold text-[#203F39] leading-snug">{copy[15]}</p>
-        <p className="mt-3 text-sm sm:text-[15px] text-[#455350] leading-relaxed">{copy[16]}</p>
-      </section>
+      <Reveal>
+        <section className="max-w-3xl mx-auto pt-16 lg:pt-20 text-center">
+          <p className="text-balance font-display text-xl sm:text-2xl font-bold text-[#203F39] leading-snug">{copy[15]}</p>
+          <p className="mt-3 text-sm sm:text-[15px] text-[#455350] leading-relaxed">{copy[16]}</p>
+        </section>
+      </Reveal>
 
       <section className="py-16 lg:py-20">
         <PhotoGrid images={gallery} captions={false} />

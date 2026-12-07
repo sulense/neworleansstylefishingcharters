@@ -12,6 +12,7 @@ import {
   NauticalChartOverlay,
 } from "@/components/CoastalDecorations";
 import { SITE_INFO } from "@/data/charterData";
+import Reveal from "@/components/interior/Reveal";
 
 interface InteriorPageProps {
   eyebrow?: string;
@@ -63,7 +64,7 @@ export default function InteriorPage({ eyebrow, title, lede, children, after, pa
             crestColor="#E5A780"
             className="absolute -bottom-px inset-x-0 z-20"
           />
-          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
+          <Reveal mode="mount" y={18} duration={0.6} className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
             {eyebrow ? (
               <span className="block text-xs uppercase tracking-[0.22em] font-bold text-[#BF754C]">
                 {eyebrow}
@@ -75,7 +76,7 @@ export default function InteriorPage({ eyebrow, title, lede, children, after, pa
             {lede ? (
               <p className="mt-4 max-w-3xl mx-auto text-base sm:text-lg text-[#495754] leading-relaxed">{lede}</p>
             ) : null}
-          </div>
+          </Reveal>
         </header>
 
         {children ? (

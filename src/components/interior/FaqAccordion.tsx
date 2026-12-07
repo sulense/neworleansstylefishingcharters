@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { CaretDown as ChevronDown } from "@phosphor-icons/react/dist/ssr";
+import Reveal from "@/components/interior/Reveal";
 
 export type FaqPair = { q: string; a: string };
 
@@ -33,7 +34,7 @@ export default function FaqAccordion({ items, startOpen = false }: { items: FaqP
   const columns = [items.slice(0, mid), items.slice(mid)];
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start max-w-6xl mx-auto">
+    <Reveal y={16} duration={0.5} margin="-40px" className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start max-w-6xl mx-auto">
       {columns.map((column, columnIndex) => (
         <div key={columnIndex} className="flex flex-col gap-4">
           {column.map((item, index) => {
@@ -46,7 +47,7 @@ export default function FaqAccordion({ items, startOpen = false }: { items: FaqP
                 className={`relative rounded-xl overflow-hidden transition-all duration-300 border-2 bg-white ${
                   isOpen
                     ? "border-[#BF754C] shadow-[0_18px_36px_-18px_rgba(32,63,57,0.22)]"
-                    : "border-[#849481]/50 hover:border-[#849481] shadow-sm"
+                    : "bg-white/95 hover:bg-white border-[#849481]/50 hover:border-[#849481] shadow-sm"
                 }`}
               >
                 <span
@@ -93,6 +94,6 @@ export default function FaqAccordion({ items, startOpen = false }: { items: FaqP
           })}
         </div>
       ))}
-    </div>
+    </Reveal>
   );
 }

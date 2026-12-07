@@ -4,6 +4,7 @@ import InteriorPage from "@/components/InteriorPage";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import FaqAccordion, { type FaqPair } from "@/components/interior/FaqAccordion";
 import { Band, SectionHeading } from "@/components/interior/Frames";
+import Reveal from "@/components/interior/Reveal";
 import record from "../../../scraped/legacy/pages/fishing-charter-faqs.json";
 
 export const metadata: Metadata = {
@@ -72,11 +73,11 @@ export default function FaqsPage() {
       {rates.length ? (
         <Band tone="green" className="mt-16 lg:mt-20" wave={false}>
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 lg:gap-6 max-w-5xl mx-auto items-stretch">
-            {rates.map((card) => {
+            {rates.map((card, index) => {
               const amount = card.price.replace("$", "");
               return (
+                <Reveal key={card.people} className="h-full" y={20} duration={0.5} margin="-40px" delay={index * 0.08}>
                 <Link
-                  key={card.people}
                   href="/contact"
                   className="group relative h-full w-full rounded-2xl overflow-hidden bg-[#FAF6EE] text-[#26302E] border border-[#E5D7C3]/75 hover:border-[#BF754C] shadow-[0_26px_54px_-18px_rgba(4,14,12,0.68),0_4px_14px_-4px_rgba(4,14,12,0.28)] hover:shadow-[0_34px_64px_-16px_rgba(4,14,12,0.78),0_0_28px_-6px_rgba(191,117,76,0.28)] transition-all duration-300 ease-out hover:-translate-y-2 flex flex-col text-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#E5A780]"
                 >
@@ -115,13 +116,14 @@ export default function FaqsPage() {
                   </div>
                   <div className="h-[3px] w-full bg-gradient-to-r from-[#203F39]/15 via-[#BF754C]/70 to-[#203F39]/15 opacity-75 group-hover:opacity-100 transition-opacity" />
                 </Link>
+                </Reveal>
               );
             })}
           </div>
           {rates.some((card) => card.note) ? (
-            <p className="mt-8 text-center text-sm sm:text-base text-[#E5A780]">
+            <Reveal className="mt-8 text-center text-sm sm:text-base text-[#E5A780]">
               {rates.find((card) => card.note)?.note}
-            </p>
+            </Reveal>
           ) : null}
         </Band>
       ) : null}

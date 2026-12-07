@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import InteriorPage from "@/components/InteriorPage";
 import GalleryMore from "@/components/interior/GalleryMore";
+import Reveal from "@/components/interior/Reveal";
 import { SectionHeading } from "@/components/interior/Frames";
 import { getGalleryPhotos } from "@/lib/galleryPhotos";
 import { legacyImageSrc } from "@/lib/legacyImage";
@@ -17,7 +18,7 @@ export default function GalleryPage() {
   return (
     <InteriorPage title={record.blocks[0].text}>
       <SectionHeading title={record.blocks[1].text} />
-      <div className="mt-8 lg:mt-10 flex items-center justify-center gap-3">
+      <Reveal className="mt-8 lg:mt-10 flex items-center justify-center gap-3">
         {profile?.file ? (
           <img
             src={legacyImageSrc(profile.file)}
@@ -26,7 +27,7 @@ export default function GalleryPage() {
           />
         ) : null}
         <h3 className="font-display text-lg font-bold text-[#203F39]">{record.blocks[2].text}</h3>
-      </div>
+      </Reveal>
       <div className="mt-10 lg:mt-12">
         <GalleryMore images={photos} />
       </div>

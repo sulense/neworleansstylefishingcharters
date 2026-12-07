@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import InteriorPage from "@/components/InteriorPage";
-import { Band, ChipRow, GuestHousePanel, LODGING_ICONS, PhotoGrid, SectionHeading } from "@/components/interior/Frames";
+import { ChipRow, GuestHousePanel, LODGING_ICONS, PhotoGrid, SectionHeading } from "@/components/interior/Frames";
 import record from "../../../scraped/legacy/pages/lodging.json";
 
 export const metadata: Metadata = {
@@ -13,26 +13,29 @@ const copy = record.blocks.map((block) => block.text);
 export default function LodgingPage() {
   const amenities = copy.slice(3, 8);
   const gallery = record.images.filter((image) => image.file);
+
   return (
     <InteriorPage title={copy[0]} lede={copy[1]}>
-      <section>
+      <GuestHousePanel
+        houseLine={copy[8]}
+        masterTitle={copy[9]}
+        masterBeds={[copy[10], copy[11], copy[12]]}
+        secondTitle={copy[13]}
+        secondBeds={[copy[14], copy[11]]}
+      />
+
+      <section className="pt-16 lg:pt-20">
         <SectionHeading title={copy[2]} />
         <ChipRow items={amenities} icons={LODGING_ICONS} />
       </section>
 
-      <Band tone="sage" className="mt-16 lg:mt-20">
-        <GuestHousePanel
-          houseLine={copy[8]}
-          masterTitle={copy[9]}
-          masterBeds={[copy[10], copy[11], copy[12]]}
-          secondTitle={copy[13]}
-          secondBeds={[copy[14], copy[11]]}
-          rates={[copy[15], copy[16]]}
-        />
-      </Band>
+      <section className="max-w-3xl mx-auto pt-16 lg:pt-20 text-center">
+        <p className="text-balance font-display text-xl sm:text-2xl font-bold text-[#203F39] leading-snug">{copy[15]}</p>
+        <p className="mt-3 text-sm sm:text-[15px] text-[#455350] leading-relaxed">{copy[16]}</p>
+      </section>
 
       <section className="py-16 lg:py-20">
-        <PhotoGrid images={gallery} />
+        <PhotoGrid images={gallery} captions={false} />
       </section>
     </InteriorPage>
   );

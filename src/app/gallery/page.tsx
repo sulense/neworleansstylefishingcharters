@@ -27,7 +27,7 @@ export default function GalleryPage() {
           <h3 className="font-display text-lg font-bold text-[#203F39]">{record.blocks[2].text}</h3>
         </div>
       <div className="mt-10 lg:mt-12">
-        <PhotoGrid images={posts} clamp />
+        <PhotoGrid images={posts} captions={false} />
       </div>
     </InteriorPage>
   );

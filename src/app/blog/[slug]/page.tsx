@@ -1,14 +1,68 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import InteriorPage from "@/components/InteriorPage";
-
-export const metadata: Metadata = {
-  title: "Fishing Blog | New Orleans Style Fishing Charters",
-};
+import { legacyImageSrc } from "@/lib/legacyImage";
+import { getBlogPost, getBlogPosts } from "@/lib/blogPosts";
 
 export function generateStaticParams() {
-  return [];
+  return getBlogPosts().map((post) => ({ slug: post.slug }));
 }
 
-export default function BlogPostPage() {
-  return <InteriorPage title="Fishing Blog" />;
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getBlogPost(slug);
+  return {
+    title: post ? `${post.title} | New Orleans Style Fishing Charters` : "Fishing Blog",
+    description: post?.excerpt || post?.title,
+  };
+}
+
+export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const post = getBlogPost(slug);
+  if (!post) notFound();
+
+  const lead = post.images[0];
+
+  return (
+    <InteriorPage title={post.title} lede={post.date ? `${post.byline ? `${post.byline} · ` : ""}${post.date}` : undefined}>
+      <article className="max-w-3xl mx-auto">
+        {lead?.file ? (
+          <img
+            src={legacyImageSrc(lead.file)}
+            alt={lead.alt || ""}
+            className="w-full rounded-2xl border border-[#849481]/45 shadow-[0_22px_46px_-22px_rgba(21,43,39,0.28)] object-cover"
+          />
+        ) : null}
+        <div className={`${lead?.file ? "mt-8 lg:mt-10" : ""} space-y-5`}>
+          {post.blocks.map((block, index) => {
+            if (/^h[2-6]$/.test(block.type)) {
+              return (
+                <h2 key={`${block.text}-${index}`} className="pt-3 font-display text-2xl sm:text-[28px] font-bold text-[#203F39] leading-snug">
+                  {block.text}
+                </h2>
+              );
+            }
+            return (
+              <p key={`${block.text.slice(0, 24)}-${index}`} className="text-[15px] sm:text-base text-[#455350] leading-[1.75] whitespace-pre-line">
+                {block.text}
+              </p>
+            );
+          })}
+        </div>
+        {post.images.length > 1 ? (
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {post.images.slice(1).map((image) => (
+              <img
+                key={image.file}
+                src={legacyImageSrc(image.file || "")}
+                alt={image.alt || ""}
+                className="w-full rounded-2xl border border-[#849481]/45 object-cover"
+              />
+            ))}
+          </div>
+        ) : null}
+      </article>
+    </InteriorPage>
+  );
 }

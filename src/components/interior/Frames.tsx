@@ -163,11 +163,11 @@ export function FramedPhoto({
 export function PhotoGrid({
   images,
   aspect = "aspect-[16/10]",
-  clamp = false,
+  captions = true,
 }: {
   images: { file?: string; alt?: string }[];
   aspect?: string;
-  clamp?: boolean;
+  captions?: boolean;
 }) {
   const ready = images.filter((image) => image.file);
   if (!ready.length) return null;
@@ -179,7 +179,7 @@ export function PhotoGrid({
           key={image.file}
           className="group h-full flex flex-col rounded-2xl overflow-hidden bg-[#FDFBF7] border border-[#849481]/50 hover:border-[#BF754C] shadow-[0_22px_46px_-22px_rgba(21,43,39,0.28),0_4px_12px_-4px_rgba(21,43,39,0.08)] hover:shadow-[0_30px_58px_-18px_rgba(21,43,39,0.36)] transition-all duration-300 hover:-translate-y-1"
         >
-          <div className="p-2.5 pb-0">
+          <div className={captions ? "p-2.5 pb-0" : "p-2.5"}>
             <div className={`${aspect} rounded-xl overflow-hidden bg-[#152B27]`}>
               <img
                 src={legacyImageSrc(image.file || "")}
@@ -188,13 +188,8 @@ export function PhotoGrid({
               />
             </div>
           </div>
-          {image.alt ? (
-            <figcaption
-              title={image.alt}
-              className={`px-5 py-4 text-center text-sm text-[#455350] leading-snug whitespace-pre-line ${
-                clamp ? "h-[4.75rem] line-clamp-3 overflow-hidden" : "flex-1"
-              }`}
-            >
+          {captions && image.alt ? (
+            <figcaption className="px-5 py-4 text-center text-sm text-[#455350] leading-snug whitespace-pre-line">
               {image.alt}
             </figcaption>
           ) : null}
@@ -236,7 +231,7 @@ export function GuestHousePanel({
   secondTitle,
   secondBeds,
   rateLabel,
-  rates,
+  rates = [],
 }: {
   houseLine: string;
   masterTitle: string;
@@ -244,7 +239,7 @@ export function GuestHousePanel({
   secondTitle: string;
   secondBeds: string[];
   rateLabel?: string;
-  rates: string[];
+  rates?: string[];
 }) {
   const [nightly, ...fees] = rates;
   return (
@@ -256,21 +251,23 @@ export function GuestHousePanel({
         <BedroomColumn title={masterTitle} beds={masterBeds} divided />
         <BedroomColumn title={secondTitle} beds={secondBeds} />
       </div>
-      <div className="bg-[#F4EFE4] border-t border-[#849481]/35 px-6 py-6 sm:px-10 text-center">
-        {rateLabel ? (
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#BF754C]">{rateLabel}</p>
-        ) : null}
-        {nightly ? (
-          <p className={`${rateLabel ? "mt-2 " : ""}mx-auto max-w-3xl text-balance font-display text-xl sm:text-2xl font-bold text-[#203F39] leading-snug`}>
-            {nightly}
-          </p>
-        ) : null}
-        {fees.map((fee) => (
-          <p key={fee} className="mt-2 text-sm sm:text-[15px] text-[#455350] leading-relaxed">
-            {fee}
-          </p>
-        ))}
-      </div>
+      {nightly || fees.length ? (
+        <div className="bg-[#F4EFE4] border-t border-[#849481]/35 px-6 py-6 sm:px-10 text-center">
+          {rateLabel ? (
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#BF754C]">{rateLabel}</p>
+          ) : null}
+          {nightly ? (
+            <p className={`${rateLabel ? "mt-2 " : ""}mx-auto max-w-3xl text-balance font-display text-xl sm:text-2xl font-bold text-[#203F39] leading-snug`}>
+              {nightly}
+            </p>
+          ) : null}
+          {fees.map((fee) => (
+            <p key={fee} className="mt-2 text-sm sm:text-[15px] text-[#455350] leading-relaxed">
+              {fee}
+            </p>
+          ))}
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -112,8 +112,8 @@ export default function PricingSection({ onSelectTier }: PricingSectionProps) {
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-6 max-w-6xl mx-auto items-stretch">
-          {CHARTER_PRICING_CARDS.map((card, idx) => (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 max-w-5xl mx-auto items-stretch">
+          {CHARTER_PRICING_CARDS.filter((card) => card.price).map((card, idx) => (
             <motion.div
               key={card.id}
               initial={{ opacity: 0, y: 20 }}
@@ -127,8 +127,7 @@ export default function PricingSection({ onSelectTier }: PricingSectionProps) {
                 onClick={() => onSelectTier(card.bookingTierValue)}
                 className="group relative w-full rounded-2xl overflow-hidden bg-[#FAF6EE] text-[#26302E] border border-[#E5D7C3]/75 hover:border-[#BF754C] shadow-[0_26px_54px_-18px_rgba(4,14,12,0.68),0_4px_14px_-4px_rgba(4,14,12,0.28)] hover:shadow-[0_34px_64px_-16px_rgba(4,14,12,0.78),0_0_28px_-6px_rgba(191,117,76,0.28)] transition-all duration-300 ease-out hover:-translate-y-2 flex flex-col text-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#E5A780]"
               >
-                {!card.statement && (
-                  <div className="relative w-full bg-gradient-to-b from-[#1A3832] to-[#132924] px-6 py-5 border-b-2 border-[#BF754C]/65 group-hover:border-[#BF754C] transition-colors">
+                <div className="relative w-full bg-gradient-to-b from-[#1A3832] to-[#132924] px-6 py-5 border-b-2 border-[#BF754C]/65 group-hover:border-[#BF754C] transition-colors">
                     <div
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E5A780]/50 to-transparent"
@@ -138,7 +137,6 @@ export default function PricingSection({ onSelectTier }: PricingSectionProps) {
                       {card.title}
                     </h3>
                   </div>
-                )}
 
                 {/* Warm Oyster Cream Editorial Price Stage */}
                 <div className="relative flex-1 w-full px-7 pt-8 pb-8 flex flex-col items-center justify-center">
@@ -153,36 +151,27 @@ export default function PricingSection({ onSelectTier }: PricingSectionProps) {
                     className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(191,117,76,0.085),transparent_68%)] opacity-70 group-hover:opacity-100 transition-opacity"
                   />
 
-                  {card.statement ? (
-                    <p className="relative max-w-[15rem] font-display text-lg sm:text-xl font-bold text-[#203F39] tracking-tight leading-snug hyphens-none">
-                      More than 4 anglers will call for{" "}
-                      <span className="block mt-1">multi-boat prices.</span>
-                    </p>
-                  ) : (
-                    <>
-                      <div className="relative inline-flex items-start justify-center leading-none whitespace-nowrap">
-                        <span className="font-display text-2xl sm:text-[27px] font-bold text-[#BF754C] mt-1.5 mr-1">
-                          $
-                        </span>
-                        <span className="font-display text-[48px] xl:text-[58px] font-bold text-[#203F39] tracking-[-0.03em]">
-                          {card.price}
-                        </span>
-                      </div>
+                  <div className="relative inline-flex items-start justify-center leading-none whitespace-nowrap">
+                    <span className="font-display text-2xl sm:text-[27px] font-bold text-[#BF754C] mt-1.5 mr-1">
+                      $
+                    </span>
+                    <span className="font-display text-[48px] xl:text-[58px] font-bold text-[#203F39] tracking-[-0.03em]">
+                      {card.price}
+                    </span>
+                  </div>
 
-                      <div
-                        aria-hidden="true"
-                        className="relative mt-5 flex items-center justify-center gap-2.5 w-full"
-                      >
-                        <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#849481]/50 group-hover:to-[#BF754C]/60 transition-colors" />
-                        <span className="w-1.5 h-1.5 rotate-45 bg-[#BF754C] transition-transform duration-300 group-hover:scale-125" />
-                        <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#849481]/50 group-hover:to-[#BF754C]/60 transition-colors" />
-                      </div>
+                  <div
+                    aria-hidden="true"
+                    className="relative mt-5 flex items-center justify-center gap-2.5 w-full"
+                  >
+                    <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#849481]/50 group-hover:to-[#BF754C]/60 transition-colors" />
+                    <span className="w-1.5 h-1.5 rotate-45 bg-[#BF754C] transition-transform duration-300 group-hover:scale-125" />
+                    <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#849481]/50 group-hover:to-[#BF754C]/60 transition-colors" />
+                  </div>
 
-                      <p className="relative mt-4 text-[13px] sm:text-sm text-[#43524E] font-medium tracking-[0.01em] leading-snug">
-                        {card.description}
-                      </p>
-                    </>
-                  )}
+                  <p className="relative mt-4 text-[13px] sm:text-sm text-[#43524E] font-medium tracking-[0.01em] leading-snug">
+                    {card.description}
+                  </p>
                 </div>
 
                 {/* Subtle Bottom Burnished-Copper Glint */}
@@ -192,8 +181,12 @@ export default function PricingSection({ onSelectTier }: PricingSectionProps) {
           ))}
         </div>
 
+        <p className="mt-8 text-center font-display text-lg sm:text-xl italic text-[#F6F1E7] leading-snug">
+          More than 4 anglers will call for multi-boat prices.
+        </p>
+
         {/* Per-Charter Clarification, $150 Deposit Note & Primary CTA */}
-        <div className="mt-8 max-w-xl mx-auto text-center">
+        <div className="mt-6 max-w-xl mx-auto text-center">
           <p className="text-xs sm:text-sm text-[#F6F1E7]/80 leading-relaxed">
             A <strong>${SITE_INFO.deposit} reservation deposit</strong>{" "}
             is required to reserve your charter date.{" "}

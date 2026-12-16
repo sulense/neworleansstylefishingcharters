@@ -83,18 +83,15 @@ export default function CharterInfoPage() {
             );
           })}
         </div>
+        <p className="mt-8 text-center font-display text-lg sm:text-xl italic text-[#F6F1E7] leading-snug">
+          More than 4 anglers will call for multi-boat prices.
+        </p>
       </Band>
 
       <section className="relative z-10 pt-16 lg:pt-20 pb-28 lg:pb-36">
         <SectionHeading title={copy[9]} />
-        {photos.length ? (
-          <div className="mt-8 lg:mt-11 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto">
-            {photos.map((image, index) => (
-              <FramedPhoto key={image.file} file={image.file || ""} alt={image.alt || ""} contain aspect="aspect-square" delay={index * 0.08} />
-            ))}
-          </div>
-        ) : null}
-        <Reveal className="mt-8 lg:mt-10 max-w-3xl mx-auto space-y-4 text-center">
+        <div className="mt-8 lg:mt-11 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 max-w-6xl mx-auto items-start">
+          <Reveal className="space-y-4 text-left">
           <p className="font-display text-xl sm:text-2xl text-[#203F39] leading-snug">{copy[10]}</p>
           <p className="text-[15px] sm:text-base text-[#455350] leading-[1.75]">
             {copy[11].split("Louisiana Wildlife automated license website")[0]}
@@ -111,7 +108,15 @@ export default function CharterInfoPage() {
           <p className="text-[15px] sm:text-base text-[#455350] leading-[1.75]">{copy[12]}</p>
           <p className="text-[15px] sm:text-base text-[#455350] leading-[1.75]">{copy[13]}</p>
           <p className="text-[15px] sm:text-base text-[#455350] leading-[1.75]">{copy[14]}</p>
-        </Reveal>
+          </Reveal>
+          {photos.length ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 lg:gap-5">
+              {photos.map((image, index) => (
+                <FramedPhoto key={image.file} file={image.file || ""} alt={image.alt || ""} contain aspect="aspect-[4/3]" delay={index * 0.08} />
+              ))}
+            </div>
+          ) : null}
+        </div>
       </section>
 
       <Band tone="green" wave={false}>

@@ -139,24 +139,28 @@ export function SectionHeading({
 }
 
 export function FramedPhoto({
-  file,
+  file = "",
+  src,
   alt = "",
   contain = false,
   aspect = "aspect-[16/10]",
   delay = 0,
+  compact = false,
 }: {
-  file: string;
+  file?: string;
+  src?: string;
   alt?: string;
   contain?: boolean;
   aspect?: string;
   delay?: number;
+  compact?: boolean;
 }) {
   return (
     <Reveal className="h-full" y={18} duration={0.45} margin="-40px" delay={delay}>
-      <div className="group h-full rounded-2xl overflow-hidden bg-[#FDFBF7] border border-[#849481]/50 hover:border-[#BF754C] shadow-[0_22px_46px_-22px_rgba(21,43,39,0.28),0_4px_12px_-4px_rgba(21,43,39,0.08)] hover:shadow-[0_30px_58px_-18px_rgba(21,43,39,0.36)] transition-all duration-300 hover:-translate-y-1 p-2.5">
+      <div className={`group h-full overflow-hidden rounded-2xl border border-[#849481]/50 bg-[#FDFBF7] shadow-[0_22px_46px_-22px_rgba(21,43,39,0.28),0_4px_12px_-4px_rgba(21,43,39,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-[#BF754C] hover:shadow-[0_30px_58px_-18px_rgba(21,43,39,0.36)] ${compact ? "p-1 sm:p-2.5" : "p-2.5"}`}>
         <div className={`relative ${aspect} rounded-xl overflow-hidden ${contain ? "bg-[#F4EFE6]" : "bg-[#152B27]"}`}>
           <PhotoView
-            src={legacyImageSrc(file)}
+            src={src || legacyImageSrc(file)}
             alt={alt}
             className={`w-full h-full ${contain ? "object-contain" : "object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"}`}
           />

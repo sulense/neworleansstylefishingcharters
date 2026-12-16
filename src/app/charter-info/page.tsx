@@ -29,8 +29,27 @@ const INCLUDED_ICONS = [
   "/images/art/included/fish-cleaning.png",
 ];
 
+const CHARTER_HERO = {
+  file: "scraped/legacy/images/2e2d7a88-IMG_8217-scaled-1.jpg",
+  alt: "Captain holding a redfish on a New Orleans Style Fishing Charters boat",
+};
+
+const CHARTER_THUMBS = [
+  {
+    file: "scraped/legacy/images/f320531c-IMG_0295-1.jpg",
+    alt: "Two anglers with their redfish catch at the dock",
+  },
+  {
+    file: "scraped/legacy/images/9c2531bb-IMG_6179-scaled.jpg",
+    alt: "Two men showing off their redfish catch after a New Orleans fishing charter",
+  },
+  {
+    file: "scraped/legacy/images/1c5bfa45-IMG_8441-scaled.jpg",
+    alt: "Anglers with a table of redfish after a New Orleans fishing charter",
+  },
+];
+
 export default function CharterInfoPage() {
-  const photos = record.images.filter((image) => image.file && !/marina-\d+/i.test(image.file));
 
   return (
     <InteriorPage title={copy[0]} padBottom={false} flushTop>
@@ -109,13 +128,14 @@ export default function CharterInfoPage() {
           <p className="text-[15px] sm:text-base text-[#455350] leading-[1.75]">{copy[13]}</p>
           <p className="text-[15px] sm:text-base text-[#455350] leading-[1.75]">{copy[14]}</p>
           </Reveal>
-          {photos.length ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 lg:gap-5">
-              {photos.map((image, index) => (
-                <FramedPhoto key={image.file} file={image.file || ""} alt={image.alt || ""} contain aspect="aspect-[4/3]" delay={index * 0.08} />
+          <div className="grid gap-3">
+            <FramedPhoto file={CHARTER_HERO.file} alt={CHARTER_HERO.alt} aspect="aspect-[4/3]" position="object-[center_18%] origin-top" />
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
+              {CHARTER_THUMBS.map((image, index) => (
+                <FramedPhoto key={image.file} file={image.file} alt={image.alt} aspect="aspect-[4/3]" compact delay={index * 0.08} />
               ))}
             </div>
-          ) : null}
+          </div>
         </div>
       </section>
 

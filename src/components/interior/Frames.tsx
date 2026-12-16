@@ -146,6 +146,7 @@ export function FramedPhoto({
   aspect = "aspect-[16/10]",
   delay = 0,
   compact = false,
+  position = "object-center",
 }: {
   file?: string;
   src?: string;
@@ -154,6 +155,7 @@ export function FramedPhoto({
   aspect?: string;
   delay?: number;
   compact?: boolean;
+  position?: string;
 }) {
   return (
     <Reveal className="h-full" y={18} duration={0.45} margin="-40px" delay={delay}>
@@ -162,7 +164,7 @@ export function FramedPhoto({
           <PhotoView
             src={src || legacyImageSrc(file)}
             alt={alt}
-            className={`w-full h-full ${contain ? "object-contain" : "object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"}`}
+            className={`w-full h-full ${contain ? "object-contain" : `object-cover ${position} transition-transform duration-700 ease-out group-hover:scale-105`}`}
           />
         </div>
       </div>
